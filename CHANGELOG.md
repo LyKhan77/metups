@@ -14,6 +14,16 @@ Semua perubahan penting Metups dicatat di sini. Format mengikuti [Keep a Changel
 
 ## [Unreleased]
 
+## [1.7.8] - 2026-12-18
+
+### Removed
+- S21.13: atas keputusan pemilik setelah banjir email GitHub, semua otomatisasi repositori dihapus: `.github/workflows/ci.yml` (CI), `.github/dependabot.yml` (PR pembaruan otomatis), dan `.github/PULL_REQUEST_TEMPLATE.md`. Di GitHub: GitHub Actions dimatikan dan perbaikan keamanan otomatis Dependabot (yang membuka PR sendiri) dimatikan; peringatan keamanan Dependabot tetap aktif. Penjaga satu-satunya sekarang adalah tes lokal sebelum merge.
+
+### Changed
+- Tidak boleh ada kontributor sembarangan: pembuatan pull request dibatasi untuk kolaborator (`pull_request_creation_policy=collaborators_only`); pemelihara satu-satunya kolaborator. Isu tetap terbuka untuk laporan dan pertanyaan. `CONTRIBUTING.md`, `README.md`, `AGENTS.md`, dan `docs/RELEASING.md` disesuaikan (kontribusi kode hanya atas undangan; tanpa CI; tanpa Dependabot).
+- Ruling: isu dibiarkan terbuka (hanya PR yang dibatasi) karena pemilik menyebut kontributor, bukan pelapor. Biayanya bila salah: orang asing masih bisa membuka isu dan berkomentar.
+- Batas yang tidak bisa diubah: fork tidak dapat dimatikan pada repositori publik milik pengguna, jadi orang asing tetap bisa membuat fork salinannya sendiri, tetapi tidak bisa mengusulkan perubahan lewat PR ke repositori ini.
+
 ## [1.7.7] - 2026-12-18
 
 ### Fixed

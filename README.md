@@ -133,7 +133,7 @@ cd promo && npm ci && npm run studio
 
 ## Feedback
 
-Tell me what you think: **[@kahn_ly on X](https://x.com/kahn_ly)**. Issues and pull requests are welcome.
+Tell me what you think: **[@kahn_ly on X](https://x.com/kahn_ly)**. Issues are welcome; pull requests are limited to invited collaborators.
 
 ## License
 

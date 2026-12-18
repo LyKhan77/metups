@@ -23,9 +23,10 @@ gh repo edit LyKhan77/metups \
 
 ## Settings checklist
 
-- **Security**: turn on private vulnerability reporting (the issue template and `SECURITY.md` point to it), Dependabot alerts and security updates, secret scanning and push protection.
+- **Security**: private vulnerability reporting on (the issue form and `SECURITY.md` point to it), Dependabot alerts on, automated security-fix pull requests **off**, secret scanning and push protection on.
+- **Contributors**: pull request creation limited to collaborators (`gh api -X PATCH repos/LyKhan77/metups -f pull_request_creation_policy=collaborators_only`); the maintainer is the only collaborator. Forking cannot be disabled on a public user repository.
 - **Branches**: protect `main` against deletion. Do not require pull-request reviews or status checks: snapshots are published by direct push.
-- **Actions**: workflow permissions "Read repository contents". CI is `.github/workflows/ci.yml`; add a CI badge to the README only after the first green run.
+- **Actions**: disabled, there is no CI (`gh api -X PUT repos/LyKhan77/metups/actions/permissions -F enabled=false`). There is no Dependabot configuration either; update dependencies by hand.
 
 ## Publishing a new version
 

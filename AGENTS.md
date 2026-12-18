@@ -40,7 +40,7 @@ metups/
 ├── docker-compose.gpu.yml         GPU variant of the backend image
 ├── docker-compose.smoke.yml       isolated test stack (own project, volumes, ports)
 ├── docker/                        Caddyfile, initdb (test database)
-├── .github/                       CI workflow, issue and PR templates, Dependabot, CODEOWNERS
+├── .github/                       issue forms and CODEOWNERS (no CI, no Dependabot, no PR template)
 │
 ├── backend/
 │   ├── pyproject.toml  uv.lock  Dockerfile  alembic.ini
@@ -135,3 +135,4 @@ The current version and everything shipped so far are in [CHANGELOG.md](CHANGELO
 - **Process and data safety.** Stop only processes you started, by explicit PID. Do not touch the owner's running Docker stack (project `metups`) or port 8080; experiment in a separate compose project (`metups-smoke`). Never delete Docker volumes, model caches or test history without the owner approving the exact scope.
 - **Honesty about results.** Do not claim accuracy, speed or coverage that was not measured. Test audio under `temp/rekaman/synthetic/` is synthetic speech, not real meetings; say so wherever it is shown.
 - Run the full backend and frontend suites before merging to `main`, and report any failing test by name.
+- **No automation and no outside contributors.** The repository has no CI workflow, no Dependabot version updates or security-fix pull requests, and GitHub Actions is disabled; pull request creation is limited to collaborators. Do not add workflows, bots or Dependabot configuration, and do not re-enable any of them. Because there is no CI, the local suites are the only gate.
