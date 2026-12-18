@@ -239,3 +239,18 @@ def test_cli_create_admin_still_requires_an_email(db, monkeypatch):
     monkeypatch.setenv("ADMIN_PASSWORD", PASSWORD)
     with pytest.raises(SystemExit):
         cli_main(["create-admin", "--name", "John Doe"], session=db)
+
+
+def test_limiter_memory_does_not_grow_with_attacker_keys():
+    """Penyerang tanpa login bisa mengirim email acak tanpa batas: kunci yang tak lagi diblokir tak boleh menumpuk."""
+    now = [1000.0]
+    lim = LoginRateLimiter(max_failures=5, window_s=300, clock=lambda: now[0])
+    for i in range(500):
+        assert not lim.blocked(f"tak-dikenal-{i}")  # hanya memeriksa: tidak mencatat apa pun
+    assert len(lim) == 0
+    for i in range(500):
+        lim.fail(f"acak-{i}")
+    assert len(lim) == 500
+    now[0] += 301  # semua kegagalan itu sudah lewat jendela
+    lim.fail("baru")
+    assert len(lim) == 1

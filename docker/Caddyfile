@@ -10,6 +10,37 @@
 	tls internal
 	encode zstd gzip
 
+	# Header keamanan untuk semua jawaban. CSP: aplikasi hanya memuat dari asalnya sendiri (font di /fonts, API di /api); 'unsafe-inline'
+	# diperlukan skrip dan gaya sebaris dari Next.js (tanpa nonce); blob: untuk memutar dan mengunduh rekaman. Mikrofon hanya untuk asal sendiri.
+	header {
+		Strict-Transport-Security "max-age=15552000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+		Permissions-Policy "microphone=(self), camera=(), geolocation=(), payment=(), usb=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	# Batas ukuran badan permintaan. Unggahan multipart disangga di disk oleh FastAPI sebelum aplikasi sempat memeriksa ukurannya,
+	# dan login publik membaca JSON utuh ke memori; tanpa batas di sini siapa pun bisa memenuhi disk atau memori.
+	# Batas unggahan audio mengikuti MAX_UPLOAD_MB (bawaan 500); potongan rekaman 32 MB dan contoh suara 5 x 20 MB tetap, ditambah pembungkus multipart.
+	@audio path_regexp ^/api/meetings/[0-9]+/audio$
+	request_body @audio {
+		max_size {$MAX_UPLOAD_MB:500}MiB
+	}
+	@chunk path_regexp ^/api/meetings/[0-9]+/chunks/[0-9]+$
+	request_body @chunk {
+		max_size 33MiB
+	}
+	@voice path /api/voice/samples
+	request_body @voice {
+		max_size 104MiB
+	}
+	@small not path_regexp upload ^/api/(meetings/[0-9]+/(audio|chunks/[0-9]+)|voice/samples)$
+	request_body @small {
+		max_size 1MiB
+	}
+
 	# API langsung ke FastAPI: unggahan besar dan aliran SSE (Comi) tidak perlu lewat Next.
 	handle /api/* {
 		reverse_proxy api:8000 {

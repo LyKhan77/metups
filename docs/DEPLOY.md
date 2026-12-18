@@ -157,12 +157,31 @@ Jangan mengawali perintah ini dengan `PROVIDERS_MODE=demo` pada instalasi yang n
 
 Migrasi basis data berjalan saat `api` menyala. Cadangkan sebelum memperbarui versi minor.
 
-## Keamanan singkat
+## Keamanan
 
-- Hanya `proxy` yang membuka port ke jaringan (80 dan 443). `web` hanya di `127.0.0.1:3000` dan `db` hanya di `127.0.0.1:5433` (dipakai tes dari host); keduanya tak terjangkau dari perangkat lain.
-- Cookie sesi bertanda `Secure` dan `HttpOnly`; semua permintaan yang mengubah data butuh token CSRF; sandi di-hash dengan argon2id; login dibatasi 5 kegagalan per email dan IP tiap 5 menit.
-- Kata sandi Postgres bawaan (`metups`/`metups` di `docker-compose.yml`) hanya aman karena `db` terikat ke loopback; ganti bila kamu membuka port itu.
-- Anggota hanya melihat rapat tempat ia menjadi peserta; admin melihat semua.
+Metups dibuat untuk satu tim di **jaringan privat**. Jangan membukanya langsung ke internet; bila perlu akses dari luar, pasang VPN (mis. WireGuard atau Tailscale) dan tetap akses lewat proxy HTTPS.
+
+**Sebelum dipakai**
+
+- Isi `SECRET_KEY` di `.env` dengan nilai acak panjang (`openssl rand -hex 32`), jangan dikomit, dan simpan salinannya terpisah: ia mengenkripsi kunci LLM yang tersimpan, jadi mengganti atau menghilangkannya membuat kunci itu tak terbaca.
+- Pakai sandi admin yang panjang (minimal 8 karakter, makin panjang makin baik). Sandi anggota hanya bisa diganti admin (menu Admin, tab Anggota; mengganti sandi mengeluarkan anggota dari semua perangkatnya).
+- Buka hanya port 80 dan 443 di firewall, hanya untuk jaringan privat. `web` (3000) dan `db` (5433) terikat ke `127.0.0.1` dan tak terjangkau dari perangkat lain; jangan mengubahnya.
+- Kata sandi Postgres bawaan (`metups`/`metups` di `docker-compose.yml`) hanya aman karena `db` terikat ke loopback. Pada pemasangan baru, ganti di `POSTGRES_PASSWORD` dan `DATABASE_URL` sekaligus; pada volume yang sudah ada ganti dengan `ALTER USER metups PASSWORD '...'` lalu ubah `DATABASE_URL`.
+
+**Yang sudah dijaga**
+
+- Cookie sesi bertanda `Secure`, `HttpOnly`, dan `SameSite=Lax`; semua permintaan yang mengubah data butuh token CSRF; sandi di-hash dengan argon2id; login dibatasi 5 kegagalan per email (dan IP) tiap 5 menit, tanpa membocorkan apakah email terdaftar.
+- Anggota hanya melihat rapat tempat ia menjadi peserta (rapat orang lain tampil sebagai tidak ditemukan); percakapan Comi hanya milik pembuatnya; Comi hanya membaca rapat yang boleh dilihat penggunanya.
+- Proxy mengirim header keamanan (HSTS 6 bulan, CSP tanpa bingkai dan tanpa asal luar, `nosniff`, mikrofon hanya untuk asal sendiri) dan membatasi ukuran badan permintaan (1 MiB untuk JSON termasuk login; unggahan audio 512 MiB, potongan 33 MiB, contoh suara 104 MiB). Batas unggahan audio mengikuti `MAX_UPLOAD_MB` di `.env` (bawaan 500); proxy dan aplikasi memakai angka yang sama. Variabel `.env` lain yang dibaca aplikasi (`SESSION_DAYS`, `MAX_MEETING_HOURS`, `COMI_MODE`, `EMBED_MODEL`, `LLM_*`) juga diteruskan Compose.
+- Kontainer `api`, `worker`, `web`, dan `proxy` berjalan tanpa capability Linux dan tanpa kenaikan hak (`no-new-privileges`).
+- Unggahan hanya diterima bila ffprobe mengenalinya sebagai audio, nama berkas dari klien tak dipakai, dan ffmpeg dibatasi pada berkas lokal.
+
+**Batas yang diterima (ketahui sebelum memasang)**
+
+- Admin bisa membaca semua rapat; belum ada log audit, peran penonton, atau verifikasi dua langkah. Sesi berlaku 7 hari tanpa batas waktu menganggur.
+- Pembatas login hidup di memori satu proses `api` dan menghitung per email: di balik proxy semua IP tampak sama, jadi seseorang bisa mengunci akun orang lain selama 5 menit dengan menebak sandinya.
+- Teks transkrip dikirim ke LLM yang kamu pilih. Alamat di luar jaringan lokal butuh konfirmasi eksplisit di Pengaturan; audio dan voice print tak pernah dikirim.
+- Sertifikat HTTPS berasal dari CA internal Caddy: pasang akar CA itu di perangkat yang dipakai (lihat bagian HTTPS di atas). Image dasar (`python:3.12-slim`, `caddy:2`, `pgvector/pgvector:pg16`) tidak dipatok ke versi; bangun ulang berkala (`docker compose build --pull`) untuk mengambil perbaikan keamanan.
 
 ## Uji untuk pengembang
 

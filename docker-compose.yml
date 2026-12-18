@@ -10,8 +10,24 @@ x-backend-env: &backend-env
   ASR_COMPUTE_TYPE: ${ASR_COMPUTE_TYPE:-int8}
   ASR_LANGUAGE: ${ASR_LANGUAGE:-}  # kosong = deteksi otomatis
   HF_TOKEN: ${HF_TOKEN:-}  # pyannote; kosong = satu pembicara
+  EMBED_MODEL: ${EMBED_MODEL:-BAAI/bge-m3}
+  LLM_BASE_URL: ${LLM_BASE_URL:-}  # cadangan bila admin belum mengatur LLM di UI
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  MAX_MEETING_HOURS: ${MAX_MEETING_HOURS:-3}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}  # proxy ikut membatasi unggahan audio sebesar ini (docker/Caddyfile)
+  COMI_MODE: ${COMI_MODE:-tools}
+  SESSION_DAYS: ${SESSION_DAYS:-7}
   HF_HOME: /data/hf  # cache model di volume appdata agar tak diunduh ulang saat kontainer dibuat ulang
   HF_HUB_DISABLE_XET: ${HF_HUB_DISABLE_XET:-1}  # unduhan model lewat Xet macet tanpa galat di kontainer (CPU 0%, 2,8 MB dalam 10 menit); HTTP biasa jalan
+
+# Pengerasan kontainer: tak ada capability Linux dan tak ada kenaikan hak lewat biner setuid. Tidak dipasang di `db`: entrypoint
+# Postgres perlu chown dan gosu saat volume baru dibuat.
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
 
 services:
   db:
@@ -33,6 +49,7 @@ services:
       retries: 10
 
   api:
+    <<: *hardening
     restart: unless-stopped
     build: ./backend
     image: metups-backend
@@ -51,6 +68,7 @@ services:
       retries: 12
 
   worker:
+    <<: *hardening
     restart: unless-stopped
     image: metups-backend  # dibangun oleh layanan api
     command: ["python", "-m", "metups.worker"]
@@ -64,6 +82,7 @@ services:
         condition: service_healthy  # api menjalankan migrasi lebih dulu
 
   web:
+    <<: *hardening
     restart: unless-stopped
     build:
       context: ./frontend
@@ -76,6 +95,9 @@ services:
         condition: service_healthy
 
   proxy:
+    <<: *hardening
+    cap_add:
+      - NET_BIND_SERVICE  # mendengarkan port 80 dan 443 di dalam kontainer
     restart: unless-stopped
     image: caddy:2
     ports:
@@ -83,6 +105,7 @@ services:
       - "${HTTPS_PORT:-443}:443"
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
     volumes:
       - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddydata:/data

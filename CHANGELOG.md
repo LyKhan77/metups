@@ -14,6 +14,62 @@ Semua perubahan penting Metups dicatat di sini. Format mengikuti [Keep a Changel
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-18
+
+### Fixed
+- S22.5: variabel di `.env` yang dibaca aplikasi tetapi tak tercantum di `x-backend-env` Compose diam-diam tak berpengaruh di Docker: `MAX_UPLOAD_MB`, `MAX_MEETING_HOURS`, `SESSION_DAYS`, `COMI_MODE`, `EMBED_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. Kini semuanya diteruskan ke `api` dan `worker` dengan nilai bawaan yang sama seperti di kode. Tes baru di `backend/tests/test_compose_env.py` menggagalkan setiap pengaturan di `.env.example` yang dibaca aplikasi tetapi tak diteruskan (merah dulu: delapan nama di atas).
+- Batas unggahan audio di proxy (`docker/Caddyfile`, S22.2) kini mengikuti `MAX_UPLOAD_MB`, bukan angka tetap 512 MiB; `proxy` ikut menerima variabel itu. Diverifikasi: dengan `MAX_UPLOAD_MB=2`, 1 MiB lolos dan 3 MiB ditolak 413; di tumpukan smoke dengan `MAX_UPLOAD_MB=64` dan `SESSION_DAYS=3`, nilai sampai ke kontainer api, `SMOKE OK`, dan audio 70 MB ditolak 413.
+
+### Changed
+- Ruling: `LLM_API_KEY` dari `.env` kini ikut ke lingkungan kontainer `api` dan `worker` (sebelumnya tak sampai). Biayanya bila salah: kunci terbaca lewat `docker inspect` oleh siapa pun yang punya akses Docker di server; pola yang sama dengan `HF_TOKEN`. Pilihan admin di UI tetap diutamakan, dan kunci yang disimpan lewat UI terenkripsi di basis data.
+- Ruling: batas proxy untuk audio memakai `MAX_UPLOAD_MB` MiB persis (tanpa tambahan untuk pembungkus multipart), sehingga berkas yang hanya beberapa ratus byte di bawah batas aplikasi bisa ditolak proxy dengan 413 dan bukan pesan aplikasi. Biayanya bila salah: pesan galat yang kurang ramah di tepi batas.
+
+## [1.8.0] - 2026-12-18
+
+### Security
+- S22.4: bagian "Keamanan singkat" di `docs/DEPLOY.md` menjadi "Keamanan": daftar sebelum dipakai (`SECRET_KEY` acak dan disimpan terpisah, sandi admin panjang, hanya port 80 dan 443 di firewall, mengganti kata sandi Postgres bawaan pada pemasangan baru dan pada volume yang sudah ada), apa yang sudah dijaga, dan batas yang diterima (admin membaca semua rapat, tanpa log audit atau verifikasi dua langkah, pembatas login per email di satu proses, teks transkrip ke LLM pilihan, CA internal Caddy, image dasar tak dipatok). `SECURITY.md` menambah ringkasan yang dikeraskan dan yang tidak, dan apa yang di luar cakupan laporan.
+- Slice S22 (audit keamanan untuk dipakai sebagai self-hosted) selesai: pembatas login tanpa kebocoran memori (1.7.9), header keamanan dan batas ukuran badan di proxy (1.7.10), kontainer tanpa capability (1.7.11), panduan (1.8.0). Telaah kode tidak menemukan celah otorisasi, injeksi, atau XSS; temuan nyata ada di lapisan pemasangan.
+
+### Changed
+- Ruling: audit dikerjakan sebagai telaah kode manual (mode panduan) dengan verifikasi pada tumpukan nyata, bukan audit penuh multi-agen dengan berkas laporan. Biayanya bila salah: cakupan tak tercatat per unit; yang tidak ditelaah mendalam: tahap diarisasi dan embedding pyannote terhadap berkas jahat (hanya lewat ffprobe dan daftar format), perilaku pustaka pihak ketiga di luar `pip-audit` dan `npm audit` (0 temuan), dan uji penetrasi dinamis.
+- Diperiksa dan tidak diubah: kebijakan sandi minimal 8 karakter, batas login per email (bukan per IP), sesi 7 hari tanpa batas menganggur, `/api/health` publik tanpa isi sensitif, `/users` memperlihatkan nama anggota aktif kepada semua anggota (sengaja, untuk pemilih peserta).
+- Temuan terbuka dicatat di rencana lokal (S22.5): variabel `.env` (`MAX_UPLOAD_MB`, `SESSION_DAYS`, dan lainnya) tak diteruskan Compose ke api, sehingga tak berpengaruh di Docker.
+
+## [1.7.11] - 2026-12-18
+
+### Security
+- S22.3: kontainer `api`, `worker`, `web`, dan `proxy` di `docker-compose.yml` kini berjalan dengan `no-new-privileges` dan `cap_drop: ALL` (anchor `x-hardening`); `proxy` menambah kembali hanya `NET_BIND_SERVICE` untuk port 80 dan 443. Proses di dalam kontainer yang disusupi tak bisa naik hak lewat biner setuid dan tak punya capability Linux (tanpa `CAP_SYS_ADMIN`, `CAP_NET_RAW`, dan lainnya). `db` tak diubah.
+- Diverifikasi di tumpukan smoke (proyek terpisah): kelima kontainer naik sehat, `SMOKE OK` (proxy HTTPS, masuk, buat rapat, unggah, pemrosesan demo, rekap, audio Range, Comi lewat SSE, kesehatan admin). Opsi terpasang sesuai `docker inspect`.
+
+### Changed
+- Ruling: `db` dikecualikan dari `cap_drop` karena entrypoint Postgres membutuhkan `CHOWN`, `SETUID`, `SETGID`, dan lainnya saat menyiapkan volume. Biayanya bila salah: kontainer database tetap memiliki capability bawaan Docker.
+- Ruling: kontainer `api` dan `worker` tetap berjalan sebagai root (hanya tanpa capability), tidak pindah ke pengguna biasa. Memindahkan pemilik ke pengguna biasa membuat volume `appdata` yang sudah ada (berkas milik root) tak bisa ditulis setelah pembaruan, jadi butuh langkah migrasi manual bagi pemilik. Biayanya bila salah: lolos dari kontainer lewat celah kernel masih memberi root di host pada mesin tanpa user namespace.
+- Belum diverifikasi: worker mode `real` pada GPU (`docker-compose.gpu.yml`) dengan opsi baru, karena menjalankannya mengganggu GPU yang dipakai tumpukan harian; `cap_drop` tidak memengaruhi akses perangkat GPU, tetapi belum dijalankan.
+
+## [1.7.10] - 2026-12-18
+
+### Security
+- S22.2: `docker/Caddyfile` kini mengirim header keamanan di setiap jawaban: `Strict-Transport-Security` (6 bulan), `X-Content-Type-Options: nosniff` (audio dan unduhan tak bisa ditebak ulang sebagai HTML), `Referrer-Policy: same-origin`, `Permissions-Policy` (mikrofon hanya untuk asal sendiri; kamera, lokasi, pembayaran, USB mati), dan `Content-Security-Policy` (`default-src 'self'`, tanpa objek dan tanpa bingkai: `object-src 'none'`, `frame-ancestors 'none'`, `connect-src`, `form-action`, `base-uri` hanya asal sendiri; `img-src` dan `media-src` menambah `blob:` untuk pemutar dan unduhan). Header `Server` dibuang.
+- S22.2: batas ukuran badan permintaan di proxy. FastAPI menyangga unggahan multipart di disk sebelum aplikasi memeriksa ukurannya, dan login publik membaca JSON utuh ke memori, sehingga siapa pun (login publik: tanpa akun) bisa memenuhi disk atau memori api. Kini: rute JSON termasuk login 1 MiB, unggahan audio 512 MiB (batas aplikasi 500 MB), potongan rekaman 33 MiB (batas aplikasi 32 MiB), contoh suara 104 MiB (5 x 20 MiB). Badan chunked tanpa `Content-Length` juga ditolak 413.
+- Telaah kode yang mendasari S22 (tanpa temuan lain di jalur kode): hanya `/health` dan `/auth/login` yang publik dari 45 rute; setiap rute berparameter id lewat `visible_meeting_ids` atau `_owned` (rapat orang lain: 404); CSRF diperiksa untuk setiap metode pengubah; kunci LLM terenkripsi (HKDF + Fernet) dan tak pernah dikembalikan; unggahan lewat daftar format ffprobe, tanpa nama dari klien, `-protocol_whitelist file`; tanpa SQL mentah, tanpa `shell=True`, tanpa `innerHTML` di frontend.
+
+### Added
+- `backend/tests/test_caddyfile.py`: penjaga bahwa header dan batas ukuran tetap ada di `docker/Caddyfile` (repositori ini tanpa CI, jadi tes lokal satu-satunya pagar). Merah pada Caddyfile lama (8 gagal), hijau pada yang baru.
+
+### Changed
+- Ruling: HSTS `max-age=15552000` (6 bulan) tanpa `includeSubDomains` dan tanpa `preload`. Biayanya bila salah: peramban yang pernah membuka Metups lewat nama host akan menolak http biasa untuk host itu selama 6 bulan, dan sertifikat CA internal yang rusak tak bisa dilewati dengan satu klik (alamat IP tak terpengaruh: HSTS diabaikan untuk IP).
+- Ruling: CSP memakai `script-src 'self' 'unsafe-inline'` dan `style-src 'self' 'unsafe-inline'` karena Next.js menyisipkan skrip hidrasi sebaris dan gaya sebaris tanpa nonce. Biayanya bila salah: CSP tidak menahan skrip sebaris yang disisipkan penyerang; tetapi tidak ada sink XSS di frontend (tanpa `dangerouslySetInnerHTML`), dan CSP tetap menutup pemuatan dari asal lain, pembingkaian, objek, dan pengiriman data keluar lewat `connect-src`. Bila nonce diperlukan, butuh middleware Next dan render dinamis.
+- Ruling: batas ukuran unggahan di proxy ditulis tetap (512 MiB dan seterusnya) menyesuaikan batas aplikasi bawaan. Biayanya bila salah: bila `MAX_UPLOAD_MB` kelak dinaikkan, Caddyfile harus dinaikkan juga (kini variabel itu pun tak diteruskan Compose ke api, lihat catatan S22.5 di rencana lokal).
+- Diverifikasi dengan Caddy sungguhan: `caddy validate`; `curl` ke tumpukan smoke (header lengkap, `Server` hilang, 413 untuk 3 MB ke login baik dengan Content-Length maupun chunked, 413 untuk 34 MiB potongan, 105 MiB contoh suara, 514 MiB audio; 200 di bawah batas); Chromium sungguhan dengan skrip Playwright memuat masuk, beranda, daftar dan detail rapat, rapat baru, suara, Comi, admin: nol pelanggaran CSP dan nol galat konsol; `<audio>` memuat `/api/meetings/{id}/audio`; ekspor lewat `blob:` jalan; iframe ke `/login` diblokir (`frame-ancestors 'none'`).
+
+## [1.7.9] - 2026-12-18
+
+### Security
+- S22.1: pembatas login (`LoginRateLimiter`) menyimpan satu kunci untuk setiap email yang pernah diperiksa, termasuk yang tak pernah gagal dan yang kegagalannya sudah kedaluwarsa, sehingga penyerang tanpa login bisa membuat memori api tumbuh tanpa batas dengan email acak. Kini memeriksa kunci tak dikenal tak mencatat apa pun, dan sapuan kunci kedaluwarsa jalan sekali per jendela waktu (bukan tiap permintaan, agar banjir kegagalan tak menjadi beban CPU). Tes baru `test_limiter_memory_does_not_grow_with_attacker_keys`.
+
+### Changed
+- Ruling: kunci pembatas tetap di memori proses (tanpa tabel atau Redis) dan tidak ada batas keras jumlah kunci; memori terbatas oleh laju permintaan kali jendela 300 detik. Biayanya bila salah: banjir sangat besar dalam lima menit masih bisa memakai puluhan MB sebelum disapu.
+
 ## [1.7.8] - 2026-12-18
 
 ### Removed
