@@ -2,6 +2,8 @@
 
 Thanks for looking. Metups is a small self-hosted project; issues, questions and pull requests are welcome at <https://github.com/LyKhan77/metups>. For quick feedback you can also write to [@kahn_ly on X](https://x.com/kahn_ly).
 
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through the private form in [SECURITY.md](SECURITY.md), not a public issue. Issues and pull requests have templates that ask for the details we need.
+
 ## Ground rules
 
 - **Test first.** A change that alters behaviour comes with a test that failed before the change and passes after. `backend`: `cd backend && uv sync --extra dev && uv run pytest`. `frontend`: `cd frontend && npm ci && npm test`. `tools/setup-asr`: `npm ci && npm test`.

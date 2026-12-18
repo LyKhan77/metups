@@ -32,7 +32,7 @@ Metups is a self-hosted meeting recorder and assistant. It records or takes an u
 ```text
 metups/
 ├── AGENTS.md                      this file
-├── README.md  CONTRIBUTING.md  SECURITY.md  LICENSE
+├── README.md  CONTRIBUTING.md  SECURITY.md  CODE_OF_CONDUCT.md  LICENSE
 ├── CHANGELOG.md                   release history, newest first (current state lives here)
 ├── PRD.md  PRODUCT.md  DESIGN.md  product intent and the visual design system
 ├── TODO.md                        working plan; local only, git-ignored (not in the repo)
@@ -40,6 +40,7 @@ metups/
 ├── docker-compose.gpu.yml         GPU variant of the backend image
 ├── docker-compose.smoke.yml       isolated test stack (own project, volumes, ports)
 ├── docker/                        Caddyfile, initdb (test database)
+├── .github/                       CI workflow, issue and PR templates, Dependabot, CODEOWNERS
 │
 ├── backend/
 │   ├── pyproject.toml  uv.lock  Dockerfile  alembic.ini
@@ -69,7 +70,7 @@ metups/
 ├── tools/setup-asr/               Ink terminal UI: choose and download the Whisper model
 ├── scripts/                       check_version.py, smoke.sh, setup-asr.mjs and .py
 ├── promo/                         Remotion promo video (src/, scripts/, demo/); generated media not committed
-└── docs/                          DEPLOY.md, design/ (mockups, logo), spikes/, promo/, media/, superpowers/specs/
+└── docs/                          DEPLOY.md, RELEASING.md, design/ (mockups, logo), spikes/, promo/, media/, superpowers/specs/
 ```
 
 Git-ignored and local only: `.env`, `temp/`, `backend/data/`, `TODO.md`, `docs/superpowers/plans/`.
@@ -129,7 +130,7 @@ The current version and everything shipped so far are in [CHANGELOG.md](CHANGELO
 - Minimize non-essential tool calls.
 - For any new feature or discussion where the update is outside the context, be sure to propose creating a new branch.
 - DO NOT commit the Plans. `docs/superpowers/plans/` and `TODO.md` are git-ignored and not tracked; never force-add them and keep them out of commits.
-- **Never push local history or tags to `origin`.** The local `dev` and `main` history contains internal hostnames and addresses. The public `origin/main` is a single snapshot lineage: publish only when the owner asks, with `git commit-tree HEAD^{tree} -p origin/main` and push that commit. Check the tree for secrets and internal addresses first. Author and committer of every public snapshot commit are `LyKhan77 <228195309+LyKhan77@users.noreply.github.com>` (set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL` for `git commit-tree`), never the private email in the local git config, and no attribution trailer in the message.
+- **Never push local history or tags to `origin`.** The local `dev` and `main` history contains internal hostnames and addresses. The public `origin/main` is a single snapshot lineage: publish only when the owner asks, with `git commit-tree HEAD^{tree} -p origin/main` and push that commit. Check the tree for secrets and internal addresses first. Author and committer of every public snapshot commit are `LyKhan77 <228195309+LyKhan77@users.noreply.github.com>` (set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL` for `git commit-tree`), never the private email in the local git config, and no attribution trailer in the message. Tag every published snapshot `vX.Y.Z` (annotated, same identity) and create the GitHub Release; the exact commands, the repository About text and topics, and the settings checklist are in `docs/RELEASING.md`. Never run `git push --tags` or `git fetch --tags`: the local `vX.Y.Z` tags point at private history.
 - **Secrets.** `.env`, `temp/` and `backend/data/` are git-ignored. Never print, copy or commit API keys, tokens or passwords (including ones pasted in chat). Do not send `HF_TOKEN` or any key to another machine without the owner's permission.
 - **Process and data safety.** Stop only processes you started, by explicit PID. Do not touch the owner's running Docker stack (project `metups`) or port 8080; experiment in a separate compose project (`metups-smoke`). Never delete Docker volumes, model caches or test history without the owner approving the exact scope.
 - **Honesty about results.** Do not claim accuracy, speed or coverage that was not measured. Test audio under `temp/rekaman/synthetic/` is synthetic speech, not real meetings; say so wherever it is shown.

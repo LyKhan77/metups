@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/LyKhan77/metups/security/advisories/new
+    about: Do not open a public issue for a security problem. Use this private form.
+  - name: Quick feedback or a question
+    url: https://x.com/kahn_ly
+    about: Message the maintainer on X.

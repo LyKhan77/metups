@@ -1,0 +1,58 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do **not** paste API keys, tokens, passwords, or recordings of real people.
+        For a security problem, use the private form instead (see `SECURITY.md`); do not open a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did and what you saw, with the exact error text if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Metups version
+      description: The top entry of CHANGELOG.md, or the version shown in your install.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you run it
+      options:
+        - Docker Compose (CPU)
+        - Docker Compose (GPU)
+        - Native development setup
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: OS and hardware
+      description: For example "Ubuntu 24.04, 8 cores, RTX 3050 4 GB" (relevant for transcription speed and model choice).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: From `docker compose logs api worker`. Remove anything private first.
+      render: shell

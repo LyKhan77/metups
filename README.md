@@ -10,6 +10,7 @@
 Record a meeting. Get a transcript with names, a recap where **every claim cites its source**, and an assistant that answers only from what was actually said.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-ebe6da?style=flat-square&labelColor=101012)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/LyKhan77/metups?label=version&style=flat-square&labelColor=101012&color=ebe6da)](https://github.com/LyKhan77/metups/tags)
 [![Docker](https://img.shields.io/badge/run%20with-Docker-ff4f8b?style=flat-square&labelColor=101012)](#quick-start)
 [![Whisper](https://img.shields.io/badge/ASR-Whisper%20on%20your%20hardware-ff9a3d?style=flat-square&labelColor=101012)](#choose-a-transcription-model)
 [![Feedback](https://img.shields.io/badge/feedback-%40kahn__ly-ebe6da?style=flat-square&labelColor=101012)](https://x.com/kahn_ly)

@@ -14,6 +14,22 @@ Semua perubahan penting Metups dicatat di sini. Format mengikuti [Keep a Changel
 
 ## [Unreleased]
 
+## [1.7.6] - 2026-12-18
+
+### Added
+- S21.9: repositori GitHub siap produksi. `.github/workflows/ci.yml` (backend `pytest` dengan Postgres pgvector dan ffmpeg, frontend `tsc` dan `vitest`, pemeriksaan versi), formulir isu (bug dan permintaan fitur) dengan menutup isu kosong dan tautan pelaporan keamanan privat, templat PR, `dependabot.yml` (uv, npm, GitHub Actions, Docker; bulanan, dikelompokkan), `CODEOWNERS`, `CODE_OF_CONDUCT.md` (versi ringkas Contributor Covenant 2.1), `docs/RELEASING.md` (teks About, topik, daftar pengaturan, cara menerbitkan snapshot, menandai, dan membuat Release), gambar social preview `docs/media/social-preview.png` (1280×640, 67 KB) beserta sumbernya, badge versi di README, tautan kode etik di CONTRIBUTING.
+- `AGENTS.md`: tree memuat `.github/` dan `CODE_OF_CONDUCT.md`; aturan penerbitan kini mewajibkan tag `vX.Y.Z` beranotasi pada snapshot dan Release, tanpa `git push --tags` (tag lokal menunjuk riwayat privat).
+
+### Changed
+- Ruling: CI memasang extra `asr` (faster-whisper) karena dua tes `test_asr_settings` butuh `huggingface_hub`; sebelum itu 2 tes gagal di Linux. Setelah perbaikan seluruh backend lulus di Linux (Docker, Python 3.12): 1001 lulus, 3 dilewati, sama dengan lokal.
+- Ruling: job `setup-asr` tidak dimasukkan ke CI. Empat tes TUI kehabisan waktu di kontainer Linux yang dibatasi memori (lulus di Windows); sebabnya belum diketahui (S21.10). Biayanya bila salah: tes TUI tidak dijalankan otomatis.
+- Halo gradien radial di gambar social preview dibuang (aura hanya untuk Rekam dan Comi menurut `DESIGN.md`).
+- Tag kini terlihat di GitHub: snapshot diberi tag `v1.7.6` beranotasi (nama lokal `public/v1.7.6`); tag lokal `v0.0.0` sampai `v1.7.6` tetap tidak didorong.
+
+### Belum terbukti
+- Workflow CI belum pernah berjalan di GitHub; job frontend dan pemeriksaan versi belum dijalankan di Linux (hanya di Windows). Badge CI sengaja belum dipasang di README.
+- About, topik, Release (dengan MP4), unggah social preview, dan pengaturan keamanan repo butuh autentikasi GitHub (`gh` tidak terpasang); lihat `docs/RELEASING.md`.
+
 ## [1.7.5] - 2026-12-18
 
 ### Changed
