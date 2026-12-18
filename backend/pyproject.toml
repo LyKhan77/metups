@@ -22,7 +22,7 @@ dependencies = [
 dev = ["pytest>=8"]
 pyannote = ["pyannote.audio>=4.0"]  # pemisah pembicara dan pengenal suara nyata; menarik torch (besar), butuh HF_TOKEN dan persetujuan syarat model
 gpu = ["nvidia-cublas-cu12; sys_platform == 'linux' or sys_platform == 'win32'", "nvidia-cudnn-cu12==9.*; sys_platform == 'linux' or sys_platform == 'win32'"]  # pustaka CUDA 12 untuk CTranslate2 (image GPU); butuh juga extra asr
-asr = ["faster-whisper>=1.1", "av<17"]  # Whisper nyata; opsional agar dev dan image tanpa ASR ringan. av<17: PyAV 19 menolak argumen yang dikirim faster-whisper 1.2.1
+asr = ["faster-whisper>=1.1", "av<19"]  # Whisper nyata; opsional agar dev dan image tanpa ASR ringan. av<17: PyAV 19 menolak argumen yang dikirim faster-whisper 1.2.1
 
 [build-system]
 requires = ["hatchling"]
