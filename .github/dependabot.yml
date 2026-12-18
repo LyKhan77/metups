@@ -1,38 +1,64 @@
 version: 2
 updates:
+  # Lompatan versi mayor dan bump image dasar dilakukan dengan sengaja oleh pemelihara,
+  # bukan lewat PR otomatis: hanya pembaruan minor dan patch yang dibuka.
   - package-ecosystem: uv
     directory: /backend
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
     groups:
       python:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "av" # sengaja dibatasi di bawah 17 (lihat backend/pyproject.toml)
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
     groups:
       frontend:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /tools/setup-asr
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
     groups:
       setup-asr:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /promo
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
     groups:
       promo:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
   - package-ecosystem: docker
     directories: [/backend, /frontend]
     schedule:
       interval: monthly
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

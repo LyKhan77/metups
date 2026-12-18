@@ -100,7 +100,8 @@ test("changing the sort order loads a new list and drops the selection", async (
 // --- ekspor -------------------------------------------------------------------------------------
 
 const zip = (skipped = 0) =>
-  new Response(new Blob(["zip"]), { headers: { "content-type": "application/zip", "X-Exported-Count": String(2 - skipped), "X-Skipped-Count": String(skipped) } });
+  new Response(new Uint8Array([122, 105, 112]), { // byte biasa: Blob jsdom tidak diterima Response di Node 22
+    headers: { "content-type": "application/zip", "X-Exported-Count": String(2 - skipped), "X-Skipped-Count": String(skipped) } });
 
 test("export downloads the zip of the picked meetings and says how many were included", async () => {
   const calls = api({ "POST /api/meetings/bulk/export": () => zip() });

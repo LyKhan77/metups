@@ -14,6 +14,16 @@ Semua perubahan penting Metups dicatat di sini. Format mengikuti [Keep a Changel
 
 ## [Unreleased]
 
+## [1.7.7] - 2026-12-18
+
+### Fixed
+- S21.12: dua tes di `frontend/tests/meetings-bulk.test.tsx` (ekspor zip) gagal di Node 22, versi yang dipakai CI, karena badan `Response` berupa Blob jsdom yang tidak diterima undici di Node 22 (lulus di Node 26 lokal). Kini badannya byte biasa. Seluruh suite frontend lulus di Node 22: 782 dari 782. Ketahuan dari run CI pertama di GitHub (backend dan cek versi sudah hijau di Linux).
+- Dependabot membuka 10 PR (bump mayor TypeScript 7, Node 25, Python 3.15, `av` 18 yang sengaja dibatasi `<17`, dan lainnya) begitu konfigurasinya terbit, semuanya merah. Konfigurasi kini hanya membuka pembaruan minor dan patch, mengabaikan `av` dan bump `python` dan `node` pada image Docker, dengan batas 2 sampai 3 PR terbuka per ekosistem. Kesepuluh PR lama ditutup dengan komentar.
+
+### Changed
+- Ruling: lompatan versi mayor dan bump image dasar dikerjakan sengaja oleh pemelihara, bukan PR otomatis. Biayanya bila salah: pembaruan keamanan pada versi mayor tidak datang otomatis (peringatan keamanan Dependabot tetap aktif).
+- Pelajaran: CI memakai Node 22 sedangkan mesin pengembang memakai Node 26; `npx -p node@22 node ./node_modules/vitest/vitest.mjs run` menjalankan suite dengan Node 22 tanpa Docker.
+
 ## [1.7.6] - 2026-12-18
 
 ### Added
