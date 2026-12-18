@@ -1,0 +1,67 @@
+.player {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-pill);
+  background: var(--surface-raised);
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: background 0.18s var(--ease), opacity 0.18s;
+}
+.play:hover:not(:disabled) {
+  background: var(--ink-bright);
+}
+.play:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.clock {
+  font: var(--type-label);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.lane {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  cursor: pointer;
+}
+.lane i {
+  --c: var(--speaker-unknown);
+  flex: 1;
+  min-width: 0; /* 96 batang tak boleh mendorong pemutar melewati layar sempit */
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+.lane i[data-played] {
+  opacity: 1;
+}
+.error {
+  grid-column: 1 / -1;
+  font: var(--type-label);
+  color: var(--signal-red);
+}
+
+/* Layar sempit: garis waktu pindah ke barisnya sendiri agar punya lebar penuh. */
+@media (max-width: 720px) {
+  .player {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .lane {
+    grid-column: 1 / -1;
+    gap: 1px;
+  }
+}

@@ -1,0 +1,26 @@
+.group {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-pill);
+}
+.opt {
+  height: 28px;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--rounded-pill);
+  background: none;
+  color: var(--ink-muted);
+  font: var(--type-label);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.opt:hover {
+  color: var(--ink);
+}
+.opt[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}

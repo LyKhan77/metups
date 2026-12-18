@@ -1,0 +1,71 @@
+.frame {
+  min-height: 100dvh;
+  padding: var(--space-xs);
+}
+.canvas {
+  min-height: calc(100dvh - 16px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--canvas);
+  border-radius: var(--rounded-panel);
+}
+.column {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-xl);
+  font: 600 19px/1.2 var(--font-sans);
+  letter-spacing: -0.4px;
+  color: var(--ink-bright);
+}
+.brand svg {
+  flex: none;
+}
+
+/* Sapaan: satu-satunya tempat serif di halaman ini (Serif Ceiling Rule, >= 24px). */
+.greeting {
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+  color: var(--ink-bright);
+}
+.lead {
+  margin: var(--space-xs) 0 var(--space-xl);
+  font: var(--type-body-long);
+  color: var(--ink-soft);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.error {
+  padding: 10px 14px;
+  border-radius: var(--rounded-row);
+  background: var(--signal-red-wash);
+  color: var(--signal-red);
+  font: var(--type-label);
+}
+
+.submit {
+  margin-top: var(--space-xs);
+}
+
+.note {
+  margin-top: var(--space-lg);
+  font: var(--type-body);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.locale {
+  align-self: center;
+  margin-top: var(--space-md);
+}

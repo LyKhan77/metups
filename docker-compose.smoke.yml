@@ -1,0 +1,15 @@
+# Tumpukan uji asap yang terpisah dari tumpukan sehari-hari: proyek, volume, dan port lain.
+#   COMPOSE_PROJECT_NAME=metups-smoke COMPOSE_FILE="docker-compose.yml;docker-compose.smoke.yml" PROVIDERS_MODE=demo docker compose up -d --build
+#   HTTP_PORT=8280 BASE_URL=https://localhost:8443 COMPOSE_PROJECT_NAME=metups-smoke COMPOSE_FILE="docker-compose.yml;docker-compose.smoke.yml" bash scripts/smoke.sh
+# (di Linux dan macOS pemisah COMPOSE_FILE adalah titik dua). Hapus sesudahnya: docker compose down -v dengan variabel yang sama.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5543:5432"
+  web:
+    ports: !override
+      - "127.0.0.1:3300:3000"
+  proxy:
+    ports: !override
+      - "127.0.0.1:8280:80"
+      - "127.0.0.1:8443:443"

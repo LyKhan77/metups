@@ -1,0 +1,9 @@
+.panel {
+  background: var(--surface);
+  border-radius: var(--rounded-panel);
+  padding: var(--space-lg);
+}
+.line {
+  background: none;
+  border: 1px solid var(--hairline-soft);
+}

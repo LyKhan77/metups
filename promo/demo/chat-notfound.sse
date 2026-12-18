@@ -1,0 +1,15 @@
+event: thinking
+data: {}
+
+event: tool
+data: {"name": "search_transcript", "arguments": {"query": "Q3 budget"}}
+
+event: tool
+data: {"name": "search_transcript", "arguments": {"query": "anggaran budget"}}
+
+event: notfound
+data: {"message": "I found no discussion of \"Q3 budget\" in the meetings you can access. I found no discussion of \"anggaran budget\" in the meetings you can access."}
+
+event: done
+data: {"message_id": 6}
+

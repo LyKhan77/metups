@@ -1,0 +1,24 @@
+{
+  "name": "metups-promo",
+  "private": true,
+  "type": "module",
+  "description": "Video promo Metups (Remotion): master 16:9 dan potongan vertikal 9:16. Lihat docs/promo/STORYBOARD.md.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render:master": "remotion render src/index.ts Promo16x9 out/metups-16x9.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:cut": "remotion render src/index.ts Promo9x16 out/metups-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "limit": "bash scripts/limit-audio.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/fonts": "^4.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

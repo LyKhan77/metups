@@ -1,0 +1,30 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--rounded-tag);
+  font: var(--type-caption);
+  white-space: nowrap;
+}
+.neutral {
+  background: var(--tag-bg);
+  color: var(--ink-soft);
+}
+.success {
+  background: var(--signal-green-wash);
+  color: var(--signal-green);
+}
+.warning {
+  background: var(--signal-amber-wash);
+  color: var(--signal-amber);
+}
+.danger {
+  background: var(--signal-red-wash);
+  color: var(--signal-red);
+}
+.pink {
+  background: var(--aura-pink-wash);
+  color: var(--aura-pink);
+}

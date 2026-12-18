@@ -1,0 +1,37 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-15T04:36:16.047Z",
+        "reason": "DESIGN.md (design system supplied by the user) names Instrument Serif as the free stand-in for Editorial New Light; sanctioned by the supplied design system, not a separately user-confirmed font choice."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "docs/design/mockups/02-rekam.html"
+        ],
+        "createdAt": "2026-12-15T04:36:16.258Z",
+        "reason": "Recording indicator tied to a genuinely live recording state in the product; mockup depicts that state."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "docs/design/mockups/06-suara.html"
+        ],
+        "createdAt": "2026-12-15T04:36:16.457Z",
+        "reason": "Recording indicator tied to a genuinely live recording state in the product; mockup depicts that state."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-15T17:15:01.752Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+event: thinking
+data: {}
+
+event: tool
+data: {"name": "search_transcript", "arguments": {"query": "onboarding decision"}}
+
+event: tool
+data: {"name": "get_meeting", "arguments": {"meeting_id": 5}}
+
+event: delta
+data: {"text": "From today's Weekly "}
+
+event: delta
+data: {"text": "product sync (2026-12-18):\n\n"}
+
+event: delta
+data: {"text": "- **Decision:** Ship "}
+
+event: delta
+data: {"text": "the new onboarding "}
+
+event: delta
+data: {"text": "flow to everyone "}
+
+event: delta
+data: {"text": "next Monday (2026-12-21), "}
+
+event: delta
+data: {"text": "while keeping the "}
+
+event: delta
+data: {"text": "old flow behind "}
+
+event: delta
+data: {"text": "a flag for "}
+
+event: delta
+data: {"text": "a week in "}
+
+event: delta
+data: {"text": "case something breaks "}
+
+event: delta
+data: {"text": "[S55][S56][S57]"}
+
+event: delta
+data: {"text": ".\n- **Follow-up:** "}
+
+event: delta
+data: {"text": "Dimas Pratama will "}
+
+event: delta
+data: {"text": "set up the "}
+
+event: delta
+data: {"text": "feature flag by "}
+
+event: delta
+data: {"text": "Thursday (2026-12-24) [S58]"}
+
+event: delta
+data: {"text": ".\n\nIn the "}
+
+event: delta
+data: {"text": "discussion, Dimas said "}
+
+event: delta
+data: {"text": "he had tested "}
+
+event: delta
+data: {"text": "the new flow "}
+
+event: delta
+data: {"text": "with five users."}
+
+event: citations
+data: {"items": [{"segment_id": 55, "meeting_id": 5, "meeting_title": "Weekly product sync", "start_s": 14.74, "speaker": "Rani Wulandari", "user_id": 1, "text": "So we decided to ship the new onboarding flow to everyone next Monday, right?", "meeting_started_at": "2026-12-18T03:00:00+00:00"}, {"segment_id": 56, "meeting_id": 5, "meeting_title": "Weekly product sync", "start_s": 19.44, "speaker": "Sari Utami", "user_id": 3, "text": "Yes, but we should keep the old flow behind a flag for a week in case something breaks.", "meeting_started_at": "2026-12-18T03:00:00+00:00"}, {"segment_id": 57, "meeting_id": 5, "meeting_title": "Weekly product sync", "start_s": 24.56, "speaker": "Dimas Pratama", "user_id": 2, "text": "Agreed.", "meeting_started_at": "2026-12-18T03:00:00+00:00"}, {"segment_id": 58, "meeting_id": 5, "meeting_title": "Weekly product sync", "start_s": 25.04, "speaker": "Dimas Pratama", "user_id": 2, "text": "I'll set up the feature flag by Thursday.", "meeting_started_at": "2026-12-18T03:00:00+00:00"}]}
+
+event: done
+data: {"message_id": 4}
+

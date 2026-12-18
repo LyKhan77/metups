@@ -1,0 +1,33 @@
+# Rahasia dan data lokal
+.env
+data/
+temp/
+
+# Dependensi dan cache
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.next/
+
+# Material kerja
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/hook.cache.json
+.superpowers/
+
+# Dihasilkan Next dan alat bantu
+next-env.d.ts
+*.tsbuildinfo
+.playwright-mcp/
+
+# Artefak Playwright
+frontend/test-results/
+frontend/playwright-report/
+
+# Rencana kerja agen tidak ikut komit (lihat AGENTS.md)
+docs/superpowers/plans/
+
+# Rencana kerja pemilik: lokal saja, tidak dikomit (lihat AGENTS.md)
+/TODO.md

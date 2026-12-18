@@ -1,0 +1,59 @@
+/* Bingkai hitam 8px yang menahan dua panel kanvas membulat (DESIGN.md Layout). */
+.frame {
+  min-height: 100dvh;
+  padding: var(--space-xs);
+}
+.center {
+  min-height: calc(100dvh - 16px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-md);
+  background: var(--canvas);
+  border-radius: var(--rounded-panel);
+  color: var(--ink-soft);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: var(--space-xs);
+  height: 100dvh;
+  padding: var(--space-xs);
+}
+.main {
+  background: var(--canvas);
+  border-radius: var(--rounded-panel);
+  overflow: auto;
+  position: relative;
+}
+
+.toast {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  padding: 10px var(--space-md);
+  border-radius: var(--rounded-pill);
+  background: var(--signal-red-wash);
+  color: var(--signal-red);
+  font: var(--type-label);
+}
+
+.retry {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--rounded-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: var(--type-label);
+}
+.retry:hover {
+  background: var(--ink-bright);
+}
+
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+}

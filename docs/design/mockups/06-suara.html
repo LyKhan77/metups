@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suara saya · Metups (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockups.css"><link rel="stylesheet" href="persona.css">
+<script src="persona.js" defer></script><script src="shell.js" defer></script>
+<style>
+  .vo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+  .facts{display:flex;flex-direction:column;gap:10px;margin:16px 0 20px}
+  .facts p{display:flex;gap:12px;font-size:15px;line-height:24px;color:var(--ink-soft)}
+  .facts .ic{margin-top:2px;color:var(--ink-muted)}
+  .step{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:16px;align-items:start;padding:20px 8px;border-top:1px solid var(--hair-soft)}
+  .step:first-child{border-top:0}
+  .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--hair-strong);font:500 13px var(--sans);color:var(--ink-muted)}
+  .dot.ok{background:var(--green-wash);border-color:var(--green);color:var(--green)}
+  .dot.now{border-color:var(--ink-bright);color:var(--ink-bright)}
+  .sent{font-size:18px;line-height:28px;color:var(--ink-bright);max-width:46ch}
+  .step.wait .sent{color:var(--ink-muted)}
+  .wv{height:40px;display:flex;align-items:center;gap:3px;margin-top:14px;max-width:460px}
+  .wv i{flex:1;border-radius:2px;background:var(--primary);height:var(--h)}
+  .wv.mini{height:22px;margin-top:8px;opacity:.6}
+  .rec-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  @media (max-width:1180px){.vo{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="suara">
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main"><div class="page">
+    <header class="page-head"><div><h1 class="t-page">Suara saya</h1><p class="t-lead">Daftarkan suaramu sekali supaya namamu muncul otomatis di transkrip rapat.</p></div></header>
+    <div class="vo">
+      <section>
+        <h2 class="t-sec">Persetujuan</h2>
+        <div class="facts">
+          <p><i data-ic="shield" data-s="20"></i><span>Voice print adalah data biometrik. Disimpan hanya di server ini.</span></p>
+          <p><i data-ic="lock" data-s="20"></i><span>Tidak dikirim ke model AI mana pun. Hanya dipakai mencocokkan suara di rapat.</span></p>
+          <p><i data-ic="trash" data-s="20"></i><span>Bisa kamu hapus kapan saja dari halaman ini.</span></p>
+        </div>
+        <label class="check"><input type="checkbox" checked><span>Saya setuju Metups menyimpan voice print saya untuk mengenali suara saya di rapat.</span></label>
+
+        <h2 class="t-sec" style="margin:48px 0 8px">Bacakan tiga kalimat</h2>
+        <div class="rows">
+          <div class="step"><span class="dot ok"><i data-ic="tick" data-s="14"></i></span><div><div class="sent">Selamat pagi, saya Rani dari tim produk dan hari ini kita bahas jadwal rilis.</div><div class="wv mini" id="w1" aria-hidden="true"></div></div><button class="btn btn-ghost btn-sm">Rekam ulang</button></div>
+          <div class="step"><span class="dot now">2</span><div><div class="sent">Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.</div><div class="wv" id="w2" aria-hidden="true"></div></div><span class="chip chip-red num"><i class="rec-dot"></i>00:04</span></div>
+          <div class="step wait"><span class="dot">3</span><div class="sent">Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas.</div><span></span></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-primary btn-lg"><i data-ic="stop" data-s="18"></i>Selesai kalimat ini</button></div>
+      </section>
+
+      <aside aria-label="Status voice print">
+        <div class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 class="t-sec">Voice print</h2><span class="chip chip-amber">Belum lengkap</span></div>
+          <div class="bar" style="margin:18px 0 8px" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Kalimat terekam"><i style="width:33%"></i></div>
+          <p class="small muted num">1 dari 3 kalimat terekam</p>
+          <p class="small soft" style="margin-top:16px">Rekam di ruangan tenang, jarak mikrofon sekitar sejengkal. Suara yang bersih membuat pengenalan di rapat lebih akurat.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+            <button class="btn btn-primary" disabled>Simpan voice print</button>
+            <button class="btn btn-danger" disabled><i data-ic="trash" data-s="16"></i>Hapus voice print</button>
+          </div>
+          <p class="help" style="margin-top:12px">Tombol hapus aktif setelah voice print tersimpan.</p>
+        </div>
+      </aside>
+    </div>
+  </div></main>
+</div>
+<script>
+window.addEventListener('load',()=>{
+  const rnd=i=>Math.abs(Math.sin(i*12.9898)*43758.5453)%1;
+  function fill(id,n,amp){const el=document.getElementById(id);for(let i=0;i<n;i++){const b=document.createElement('i');b.style.setProperty('--h',(12+rnd(i+n)*amp)+'%');el.appendChild(b)}return el}
+  fill('w1',70,88);const w2=fill('w2',90,88);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(()=>{[...w2.children].slice(-26).forEach(b=>b.style.setProperty('--h',(10+Math.random()*85)+'%'))},170);
+});
+</script>
+</body>
+</html>

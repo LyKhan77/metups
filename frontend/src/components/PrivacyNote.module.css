@@ -1,0 +1,24 @@
+.note {
+  margin-top: var(--space-lg);
+}
+.visibility {
+  font: var(--type-caption);
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+.box {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-row);
+  font: var(--type-caption);
+  line-height: 20px;
+  color: var(--ink-soft);
+}
+.box svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--ink-muted);
+}

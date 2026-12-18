@@ -1,0 +1,24 @@
+{
+  "name": "metups-setup-asr",
+  "private": true,
+  "type": "module",
+  "description": "Terminal UI for choosing a transcription model (Whisper) that fits this machine. Started by scripts/setup-asr.mjs.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --import tsx src/main.tsx",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "ink": "^8.0.0",
+    "react": "^19.3.1",
+    "tsx": "^4.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "ink-testing-library": "^4.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

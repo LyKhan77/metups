@@ -1,0 +1,26 @@
+.cite {
+  --c: var(--speaker-unknown);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-pill);
+  background: var(--field-bg);
+  font: var(--type-caption);
+  color: var(--ink-soft);
+  vertical-align: 1px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.cite:hover {
+  background: var(--hairline);
+  border-color: var(--hairline-strong);
+  color: var(--ink-bright);
+}
+.cite i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}

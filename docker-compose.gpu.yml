@@ -1,0 +1,21 @@
+# Tambahan untuk host dengan GPU NVIDIA (butuh driver NVIDIA dan NVIDIA Container Toolkit; lihat docs/DEPLOY.md):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+# Membangun image dengan pustaka CUDA 12 (cuBLAS dan cuDNN 9 dari extra `gpu`, sekitar 1 GB lebih besar) dan memberi worker akses ke GPU.
+# Terbukti pada laptop pengembang (Docker Desktop WSL2, RTX 3050): image GPU mendeteksi GPU dan Whisper berjalan di CUDA dari dalam kontainer.
+# Perangkat yang terlihat worker dilaporkan di Pengaturan, Transkripsi; model dipilih di sana atau dengan node scripts/setup-asr.mjs.
+services:
+  api:
+    build:
+      args:
+        EXTRAS: "${METUPS_EXTRAS:---extra asr --extra gpu}"  # tambah `--extra pyannote` di .env (METUPS_EXTRAS) untuk pemisah pembicara
+  worker:
+    environment:
+      ASR_DEVICE: auto  # CTranslate2 memakai CUDA bila terlihat; pilihan admin di Pengaturan mengalahkan ini
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility  # utility menyediakan nvidia-smi untuk laporan perangkat
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility]

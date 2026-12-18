@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "target": "docker",
+  "pyannote": false,
+  "hardware": {
+    "cpu_count": 8,
+    "ram_total_mb": 4096,
+    "ram_available_mb": 4096,
+    "cuda_usable": false,
+    "in_docker": true,
+    "gpus": []
+  },
+  "host_gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_total_mb": 4096,
+      "vram_free_mb": 3442
+    }
+  ],
+  "docker": {
+    "cpus": 8,
+    "mem_mb": 4096,
+    "gpu_ok": null,
+    "gpu_code": "no_image",
+    "gpu_raw": null
+  },
+  "recommended_id": "small",
+  "models": [
+    {
+      "id": "large-v3",
+      "params_m": 1550,
+      "wer_id": 6.0,
+      "wer_estimated": true,
+      "download_mb": 3100,
+      "fits": false,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 2750,
+        "budget_mb": 2867,
+        "rtf": 2.38,
+        "fits": false,
+        "reason_code": "speed"
+      },
+      "plan": {
+        "fits": false,
+        "env": {
+          "ASR_MODEL": "large-v3",
+          "ASR_DEVICE": "auto",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "large-v3"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "large-v3-turbo",
+      "params_m": 809,
+      "wer_id": 7.1,
+      "wer_estimated": true,
+      "download_mb": 1618,
+      "fits": false,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 2009,
+        "budget_mb": 2867,
+        "rtf": 1.31,
+        "fits": false,
+        "reason_code": "speed"
+      },
+      "plan": {
+        "fits": false,
+        "env": {
+          "ASR_MODEL": "large-v3-turbo",
+          "ASR_DEVICE": "auto",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "large-v3-turbo"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "large-v2",
+      "params_m": 1550,
+      "wer_id": 7.1,
+      "wer_estimated": false,
+      "download_mb": 3100,
+      "fits": false,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 2750,
+        "budget_mb": 2867,
+        "rtf": 2.38,
+        "fits": false,
+        "reason_code": "speed"
+      },
+      "plan": {
+        "fits": false,
+        "env": {
+          "ASR_MODEL": "large-v2",
+          "ASR_DEVICE": "auto",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "large-v2"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "medium",
+      "params_m": 769,
+      "wer_id": 10.2,
+      "wer_estimated": false,
+      "download_mb": 1538,
+      "fits": false,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 1969,
+        "budget_mb": 2867,
+        "rtf": 1.18,
+        "fits": false,
+        "reason_code": "speed"
+      },
+      "plan": {
+        "fits": false,
+        "env": {
+          "ASR_MODEL": "medium",
+          "ASR_DEVICE": "auto",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "medium"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "small",
+      "params_m": 244,
+      "wer_id": 16.3,
+      "wer_estimated": false,
+      "download_mb": 488,
+      "fits": true,
+      "recommended": true,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 1444,
+        "budget_mb": 2867,
+        "rtf": 0.38,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "small",
+          "ASR_DEVICE": "cpu",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "small"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "base",
+      "params_m": 74,
+      "wer_id": 33.1,
+      "wer_estimated": false,
+      "download_mb": 148,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 1274,
+        "budget_mb": 2867,
+        "rtf": 0.11,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "base",
+          "ASR_DEVICE": "cpu",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "base"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "tiny",
+      "params_m": 39,
+      "wer_id": 51.7,
+      "wer_estimated": false,
+      "download_mb": 78,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "memory_mb": 1239,
+        "budget_mb": 2867,
+        "rtf": 0.06,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "tiny",
+          "ASR_DEVICE": "cpu",
+          "ASR_COMPUTE_TYPE": "int8"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "tiny"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    }
+  ]
+}

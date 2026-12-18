@@ -1,0 +1,8 @@
+.proc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+  font: var(--type-caption);
+  color: var(--ink-soft);
+}

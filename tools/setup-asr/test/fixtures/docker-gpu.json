@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "target": "docker",
+  "pyannote": false,
+  "hardware": {
+    "cpu_count": 12,
+    "ram_total_mb": 7753,
+    "ram_available_mb": 7753,
+    "cuda_usable": true,
+    "in_docker": true,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "vram_total_mb": 4096,
+        "vram_free_mb": 3442
+      }
+    ]
+  },
+  "host_gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_total_mb": 4096,
+      "vram_free_mb": 3442
+    }
+  ],
+  "docker": {
+    "cpus": 12,
+    "mem_mb": 7753,
+    "gpu_ok": true,
+    "gpu_code": null,
+    "gpu_raw": null
+  },
+  "recommended_id": "large-v3",
+  "models": [
+    {
+      "id": "large-v3",
+      "params_m": 1550,
+      "wer_id": 6.0,
+      "wer_estimated": true,
+      "download_mb": 3100,
+      "fits": true,
+      "recommended": true,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "int8_float16",
+        "memory_mb": 2950,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "large-v3",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "int8_float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "large-v3"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "large-v3-turbo",
+      "params_m": 809,
+      "wer_id": 7.1,
+      "wer_estimated": true,
+      "download_mb": 1618,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "float16",
+        "memory_mb": 3018,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "large-v3-turbo",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "large-v3-turbo"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "large-v2",
+      "params_m": 1550,
+      "wer_id": 7.1,
+      "wer_estimated": false,
+      "download_mb": 3100,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "int8_float16",
+        "memory_mb": 2950,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "large-v2",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "int8_float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "large-v2"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "medium",
+      "params_m": 769,
+      "wer_id": 10.2,
+      "wer_estimated": false,
+      "download_mb": 1538,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "float16",
+        "memory_mb": 2938,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "medium",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "medium"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "small",
+      "params_m": 244,
+      "wer_id": 16.3,
+      "wer_estimated": false,
+      "download_mb": 488,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "float16",
+        "memory_mb": 1888,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "small",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "small"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "base",
+      "params_m": 74,
+      "wer_id": 33.1,
+      "wer_estimated": false,
+      "download_mb": 148,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "float16",
+        "memory_mb": 1548,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "base",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "base"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    },
+    {
+      "id": "tiny",
+      "params_m": 39,
+      "wer_id": 51.7,
+      "wer_estimated": false,
+      "download_mb": 78,
+      "fits": true,
+      "recommended": false,
+      "host_cached": false,
+      "option": {
+        "device": "cuda",
+        "compute_type": "float16",
+        "memory_mb": 1478,
+        "budget_mb": 3482,
+        "rtf": null,
+        "fits": true,
+        "reason_code": null
+      },
+      "plan": {
+        "fits": true,
+        "env": {
+          "ASR_MODEL": "tiny",
+          "ASR_DEVICE": "cuda",
+          "ASR_COMPUTE_TYPE": "float16"
+        },
+        "build": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "build"
+        ],
+        "download": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "run",
+          "--rm",
+          "--no-deps",
+          "worker",
+          "python",
+          "-m",
+          "metups.cli",
+          "download-asr",
+          "--model",
+          "tiny"
+        ],
+        "up": [
+          "docker",
+          "compose",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.gpu.yml",
+          "up",
+          "-d",
+          "--build"
+        ],
+        "cwd": "/proj"
+      }
+    }
+  ]
+}

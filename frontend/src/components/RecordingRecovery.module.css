@@ -1,0 +1,33 @@
+.panel {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-panel);
+  background: var(--surface);
+}
+.title {
+  font: var(--type-section-title);
+  color: var(--ink-bright);
+}
+.text {
+  font: var(--type-body-long);
+  color: var(--ink-soft);
+}
+.warn {
+  font: var(--type-body);
+  color: var(--signal-amber);
+}
+.error {
+  font: var(--type-body);
+  color: var(--signal-red);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.note {
+  font: var(--type-body);
+  color: var(--ink-muted);
+}

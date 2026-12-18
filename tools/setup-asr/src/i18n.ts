@@ -1,0 +1,133 @@
+import type { Lang } from "./types.js";
+
+/** Indonesia adalah sumber kunci; en harus punya kunci dan {placeholder} yang sama (dijaga test/i18n.test.ts). Kata-kata alasan sama dengan layar Pengaturan, Transkripsi. */
+const id = {
+  "lang.title": "Bahasa / Language",
+  "lang.id": "Bahasa Indonesia",
+  "lang.en": "English",
+  "app.title": "Metups: pilih model transkripsi",
+  "detect.running": "Memeriksa perangkat (menguji GPU di Docker bisa beberapa detik)…",
+  "detect.no_python": "Python 3.10 atau lebih baru tidak ditemukan. Pemeriksaan perangkat berjalan di Python (yang sama dengan backend). Pasang Python lalu ulangi.",
+  "detect.failed": "Pemeriksaan perangkat gagal: {detail}",
+  "detect.docker_unreachable": "Docker tidak terjangkau. Jalankan Docker lalu ulangi, atau pakai --target native.",
+  "hw.target_docker": "Target: Docker ({cpus} CPU dan {ram} GB RAM untuk mesin virtual Docker)",
+  "hw.target_native": "Target: langsung di mesin ini, tanpa Docker",
+  "hw.line": "Perangkat: {cpus} CPU, RAM {ram} GB, GPU: {gpu}",
+  "hw.gpu_none": "tidak ada",
+  "hw.gpu_item": "{name} ({size} GB)",
+  "hw.gpu_error": "GPU terdeteksi di host ({name}), tetapi Docker belum bisa memakainya: {raw}",
+  "hw.gpu_no_image": "GPU terdeteksi di host ({name}). Belum ada image Metups di Docker, jadi GPU belum diuji; jalankan `docker compose build` lalu ulangi.",
+  "hw.pyannote": "Token Hugging Face terdeteksi: memori untuk pyannote disisihkan.",
+  "col.model": "Model",
+  "col.wer": "WER Indonesia",
+  "col.memory": "Memori",
+  "col.device": "Perangkat",
+  "row.fits": "muat",
+  "row.recommended": "direkomendasikan",
+  "row.cached": "sudah ada",
+  "wer.estimated": "≈ perkiraan dari pernyataan resmi OpenAI (angka WER Indonesia untuk model ini belum terbit)",
+  "reason.memory_cpu": "Butuh sekitar {need} GB RAM, jatah {budget} GB.",
+  "reason.memory_cuda": "Butuh sekitar {need} GB memori GPU, jatah {budget} GB.",
+  "reason.speed": "Diperkirakan {rtf}× durasi rapat (lebih lambat dari rapat itu sendiri) pada {cpus} CPU.",
+  "select.recommended": "Direkomendasikan: {id} ({device} {compute})",
+  "select.none": "Tidak ada model yang muat di perangkat ini.",
+  "select.hint": "↑↓ pilih · Enter lanjut · q keluar",
+  "select.download": "Unduhan {id}: sekitar {size} MB",
+  "select.cached": "Sudah ada di cache Hugging Face di mesin ini; tidak diunduh ulang.",
+  "warn.not_fit": "Model ini diperkirakan tidak muat di perangkat ini; transkripsi bisa gagal atau sangat lambat.",
+  "confirm.keep": "Tetap pakai model ini? [y/N]",
+  "confirm.build": "Bangun image Docker sekarang? Diperlukan untuk mengunduh model; beberapa menit. [Y/n]",
+  "confirm.download": "Unduh model {id} sekarang (sekitar {size} MB)? [Y/n]",
+  "confirm.seed": "Salin model {id} dari cache host sekarang (tanpa unduhan)? [Y/n]",
+  "step.env": "Menulis .env",
+  "step.build": "Membangun image Docker",
+  "step.download": "Mengunduh model",
+  "run.failed": "Gagal pada langkah: {step}.",
+  "run.saved_retry": "Pilihan model sudah tersimpan di .env. Ulangi dengan:",
+  "plain.no_write": "(--no-write) tidak ada yang ditulis: ASR_MODEL={model} ASR_DEVICE={device} ASR_COMPUTE_TYPE={compute}",
+  "done.title": "Selesai.",
+  "done.env": "Ditulis ke .env: ASR_MODEL={model}, ASR_DEVICE={device}, ASR_COMPUTE_TYPE={compute}",
+  "done.next": "Langkah berikutnya:",
+  "done.next_native": "Jalankan worker, API, dan web (lihat docs/DEPLOY.md).",
+  "done.lazy_download": "Model yang belum diunduh diunduh saat rapat pertama diproses, atau lewat tombol Unduh di Pengaturan, Transkripsi.",
+  "done.change_later": "Mengganti model nanti: ulangi skrip ini lalu `docker compose up -d`, atau pilih di Pengaturan, Transkripsi (tanpa restart).",
+  "quit.cancelled": "Dibatalkan. .env tidak diubah.",
+  "err.unknown_model": "Model tidak dikenal: {id}",
+  "err.no_tty": "Terminal ini tidak interaktif. Tambahkan --yes untuk menerima rekomendasi.",
+  "err.bad_args": "Argumen salah: {detail}. Lihat --help.",
+  "help.text": "Pilih model transkripsi yang cocok dengan perangkat ini dan tulis ke .env.\n\nPemakaian: node scripts/setup-asr.mjs [opsi]\n  --lang id|en        bahasa tampilan (bawaan: tanya)\n  --yes, -y           terima rekomendasi dan jawab ya untuk semuanya\n  --model NAMA        pilih model ini\n  --target T          auto (bawaan), docker, atau native\n  --env BERKAS        berkas .env (bawaan: .env di akar proyek)\n  --[no-]build        bangun image Docker (bawaan: tanya)\n  --[no-]download     unduh model sekarang (bawaan: tanya)\n  --no-write          hanya tampilkan; jangan menulis, membangun, atau mengunduh",
+} as const;
+
+export type Key = keyof typeof id;
+
+const en: Record<Key, string> = {
+  "lang.title": "Bahasa / Language",
+  "lang.id": "Bahasa Indonesia",
+  "lang.en": "English",
+  "app.title": "Metups: choose a transcription model",
+  "detect.running": "Checking this machine (testing the GPU inside Docker can take a few seconds)…",
+  "detect.no_python": "Python 3.10 or newer was not found. The hardware check runs on Python (the same one the backend uses). Install Python and run this again.",
+  "detect.failed": "The hardware check failed: {detail}",
+  "detect.docker_unreachable": "Docker is not reachable. Start Docker and try again, or use --target native.",
+  "hw.target_docker": "Target: Docker ({cpus} CPUs and {ram} GB RAM for the Docker VM)",
+  "hw.target_native": "Target: directly on this machine, without Docker",
+  "hw.line": "Hardware: {cpus} CPUs, {ram} GB RAM, GPU: {gpu}",
+  "hw.gpu_none": "none",
+  "hw.gpu_item": "{name} ({size} GB)",
+  "hw.gpu_error": "A GPU was found on the host ({name}), but Docker cannot use it yet: {raw}",
+  "hw.gpu_no_image": "A GPU was found on the host ({name}). There is no Metups image in Docker yet, so the GPU was not tested; run `docker compose build` and try again.",
+  "hw.pyannote": "A Hugging Face token was found: memory is set aside for pyannote.",
+  "col.model": "Model",
+  "col.wer": "Indonesian WER",
+  "col.memory": "Memory",
+  "col.device": "Device",
+  "row.fits": "fits",
+  "row.recommended": "recommended",
+  "row.cached": "already cached",
+  "wer.estimated": "≈ estimate from OpenAI's statements (no Indonesian WER has been published for this model)",
+  "reason.memory_cpu": "Needs about {need} GB of RAM, budget {budget} GB.",
+  "reason.memory_cuda": "Needs about {need} GB of GPU memory, budget {budget} GB.",
+  "reason.speed": "Estimated at {rtf}× the meeting length (slower than the meeting itself) on {cpus} CPUs.",
+  "select.recommended": "Recommended: {id} ({device} {compute})",
+  "select.none": "No model fits this device.",
+  "select.hint": "↑↓ choose · Enter to continue · q to quit",
+  "select.download": "{id} download: about {size} MB",
+  "select.cached": "Already in the Hugging Face cache on this machine; it will not be downloaded again.",
+  "warn.not_fit": "This model is not expected to fit this device; transcription may fail or be very slow.",
+  "confirm.keep": "Use this model anyway? [y/N]",
+  "confirm.build": "Build the Docker images now? Needed to download the model; takes a few minutes. [Y/n]",
+  "confirm.download": "Download model {id} now (about {size} MB)? [Y/n]",
+  "confirm.seed": "Copy model {id} from the host cache now (no download)? [Y/n]",
+  "step.env": "Writing .env",
+  "step.build": "Building the Docker images",
+  "step.download": "Downloading the model",
+  "run.failed": "Failed at step: {step}.",
+  "run.saved_retry": "The model choice is already saved in .env. Retry with:",
+  "plain.no_write": "(--no-write) nothing written: ASR_MODEL={model} ASR_DEVICE={device} ASR_COMPUTE_TYPE={compute}",
+  "done.title": "Done.",
+  "done.env": "Written to .env: ASR_MODEL={model}, ASR_DEVICE={device}, ASR_COMPUTE_TYPE={compute}",
+  "done.next": "Next steps:",
+  "done.next_native": "Start the worker, the API and the web app (see docs/DEPLOY.md).",
+  "done.lazy_download": "A model that is not downloaded yet is fetched when the first meeting is processed, or with the Download button in Settings, Transcription.",
+  "done.change_later": "To change the model later: run this again and then `docker compose up -d`, or pick one in Settings, Transcription (no restart).",
+  "quit.cancelled": "Cancelled. .env was not changed.",
+  "err.unknown_model": "Unknown model: {id}",
+  "err.no_tty": "This terminal is not interactive. Add --yes to accept the recommendation.",
+  "err.bad_args": "Bad argument: {detail}. See --help.",
+  "help.text": "Choose the transcription model that fits this machine and write it to .env.\n\nUsage: node scripts/setup-asr.mjs [options]\n  --lang id|en        display language (default: ask)\n  --yes, -y           accept the recommendation and answer yes to everything\n  --model NAME        pick this model\n  --target T          auto (default), docker or native\n  --env FILE          the .env file (default: .env in the project root)\n  --[no-]build        build the Docker images (default: ask)\n  --[no-]download     download the model now (default: ask)\n  --no-write          only show; do not write, build or download",
+};
+
+export const messages: Record<Lang, Record<Key, string>> = { id, en };
+
+export type T = (key: Key, params?: Record<string, string | number>) => string;
+
+export function translator(lang: Lang): T {
+  const dict = messages[lang];
+  return (key, params = {}) => dict[key].replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
+}
+
+/** Bahasa awal yang disorot di layar pilihan: dari variabel lokal terminal, lalu dari Intl; selain Indonesia: Inggris. */
+export function detectLang(env: Record<string, string | undefined>, intlLocale: string): Lang {
+  const raw = env.LC_ALL || env.LC_MESSAGES || env.LANGUAGE || env.LANG || intlLocale;
+  return /^id([_.\-@:]|$)/i.test(raw) ? "id" : "en";
+}

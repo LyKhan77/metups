@@ -1,0 +1,86 @@
+.tasks {
+  min-width: 0;
+}
+.heading {
+  margin-bottom: var(--space-md);
+  font: var(--type-section-title);
+  color: var(--ink-bright);
+}
+.muted {
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.check {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  cursor: pointer;
+  font: var(--type-body);
+  color: var(--ink);
+}
+.check input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--hairline-strong);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.check input:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.check input:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: 2px solid var(--on-primary);
+  border-top: 0;
+  border-right: 0;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.check input:focus-visible {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+li[data-done="true"] .check span {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+.meta {
+  display: block;
+  margin: 2px 0 0 32px; /* sejajar dengan teks tugas: kotak 20px + celah 12px */
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+.meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 3px;
+}
+.meta a:hover {
+  color: var(--ink-bright);
+}
+.error {
+  margin-top: var(--space-md);
+  padding: 10px 14px;
+  border-radius: var(--rounded-row);
+  background: var(--signal-red-wash);
+  color: var(--signal-red);
+  font: var(--type-label);
+}

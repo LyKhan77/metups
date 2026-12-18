@@ -1,0 +1,61 @@
+{
+  "people": [
+    "rani",
+    "dimas",
+    "sari"
+  ],
+  "turns": [
+    [
+      "rani",
+      "Okay, let's start the weekly product sync. Three things today: onboarding, the server quota, and the launch date."
+    ],
+    [
+      "dimas",
+      "On onboarding, I tested the new flow with five users. Four of them finished in under two minutes."
+    ],
+    [
+      "rani",
+      "Great. So we decided to ship the new onboarding flow to everyone next Monday, right?"
+    ],
+    [
+      "sari",
+      "Yes, but we should keep the old flow behind a flag for a week, in case something breaks."
+    ],
+    [
+      "dimas",
+      "Agreed. I'll set up the feature flag by Thursday."
+    ],
+    [
+      "rani",
+      "Second topic: the server quota. Sari, where are we?"
+    ],
+    [
+      "sari",
+      "We're at eighty percent of the GPU quota. I'll ask infrastructure to double it before the launch."
+    ],
+    [
+      "rani",
+      "Good. Please send me the request by Wednesday."
+    ],
+    [
+      "sari",
+      "Will do."
+    ],
+    [
+      "rani",
+      "Last one: the launch date. I proposed the twenty-fourth, but Dimas has concerns."
+    ],
+    [
+      "dimas",
+      "I'd rather wait until the thirty-first. The holiday traffic could hide real bugs."
+    ],
+    [
+      "rani",
+      "Fair point. Let's leave that open and decide on Friday, after the first metrics."
+    ],
+    [
+      "rani",
+      "Okay, I'll write up the notes. Thanks, everyone."
+    ]
+  ]
+}

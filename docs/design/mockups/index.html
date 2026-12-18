@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup Metups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockups.css"><link rel="stylesheet" href="persona.css">
+<script src="persona.js" defer></script>
+<style>
+  body{background:var(--canvas)}
+  .hub{max-width:1040px;margin:0 auto;padding:64px 32px 120px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start}
+  .hub h2{margin-bottom:6px}
+  .lnk{grid-template-columns:minmax(0,1fr) 16px;padding:16px 8px}
+  .lnk:hover .go{transform:translateX(3px)}
+  .go{transition:transform .2s var(--ease);color:var(--ink-muted)}
+  .adapt{display:flex;flex-direction:column;gap:0;margin:12px 0 48px}
+  .adapt p{padding:14px 0;border-top:1px solid var(--hair-soft);font-size:15px;line-height:24px;color:var(--ink)}
+  .adapt b{font-weight:500;color:var(--ink-bright)}
+  .ask{counter-reset:q;display:flex;flex-direction:column;gap:14px;padding:0;margin:12px 0 0;list-style:none}
+  .ask li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px;line-height:24px}
+  .ask li::before{counter-increment:q;content:counter(q);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--hair-strong);display:grid;place-items:center;font-size:13px;color:var(--ink-soft)}
+  @media (max-width:900px){.hub{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hub">
+  <main>
+    <h1 class="t-greet">Mockup Metups</h1>
+    <p class="t-lead" style="margin-bottom:40px">Tujuh layar untuk ditinjau. Semuanya HTML statis dengan data contoh sintetis, belum kode produk. Buka berurutan atau lompat langsung.</p>
+    <div class="rows">
+      <a class="row lnk" href="01-beranda.html"><div><div class="row-title">Beranda</div><div class="row-meta">Rapat terbaru, tugas untukmu, jalan pintas ke Comi. Ada rapat yang sedang diproses.</div></div><i class="go" data-ic="chev"></i></a>
+      <a class="row lnk" href="02-rekam.html"><div><div class="row-title">Rapat baru: rekam dan upload</div><div class="row-meta">Perekam di browser, upload file, daftar peserta dengan status suara.</div></div><i class="go" data-ic="chev"></i></a>
+      <a class="row lnk" href="03-rapat.html"><div><div class="row-title">Detail rapat</div><div class="row-meta">Rekap dengan kutipan, transkrip berlabel pembicara, pemutar bergaris warna pembicara. Klik kutipan untuk melompat ke transkrip.</div></div><i class="go" data-ic="chev"></i></a>
+      <a class="row lnk" href="04-assistant.html"><div><div class="row-title">Tanya Comi</div><div class="row-meta">Chat dengan kutipan sumber dan jawaban "tidak ada rapat". Persona bereaksi: ketik, kirim, atau putar urutan.</div></div><i class="go" data-ic="chev"></i></a>
+      <a class="row lnk" href="05-persona.html"><div><div class="row-title">Persona Comi</div><div class="row-meta">Makhluk lubang hitam → inti: lima status, ukuran pakai, aturan.</div></div><i class="go" data-ic="chev"></i></a>
+      <a class="row lnk" href="06-suara.html"><div><div class="row-title">Suara saya</div><div class="row-meta">Persetujuan eksplisit dan pendaftaran voice print.</div></div><i class="go" data-ic="chev"></i></a>
+      <a class="row lnk" href="07-admin.html"><div><div class="row-title">Pengaturan admin</div><div class="row-meta">Model AI dan penanda jaringan lokal, retensi audio, anggota.</div></div><i class="go" data-ic="chev"></i></a>
+    </div>
+  </main>
+  <aside>
+    <span data-persona data-size="150" style="margin-bottom:20px"></span>
+    <h2 class="t-sec">Penyesuaian DESIGN.md</h2>
+    <div class="adapt">
+      <p><b>Tetap:</b> kanvas hampir hitam, teks gading hangat, pil untuk semua tombol, garis rambut putih transparan, tanpa bayangan kartu, bingkai hitam dengan panel membulat.</p>
+      <p><b>Berubah ke aplikasi kerja:</b> serif hanya untuk sapaan dan judul besar; semua label dan data pakai satu sans. Daftar berbaris menggantikan grid kartu.</p>
+      <p><b>Aura pink-oranye:</b> dulu hanya "Create". Sekarang hanya untuk Rekam dan Comi.</p>
+      <p><b>Warna datang dari manusia:</b> ganti sampul lagu dengan warna tiap pembicara (avatar, kutipan, garis audio).</p>
+    </div>
+    <h2 class="t-sec">Yang perlu kamu nilai</h2>
+    <ol class="ask">
+      <li>Comi si makhluk lubang hitam: rupa dan gerakannya cocok?</li>
+      <li>Gelap penuh nyaman untuk membaca transkrip panjang?</li>
+      <li>Rekap dan transkrip berdampingan di Detail rapat: tepat?</li>
+      <li>Ada layar yang kurang atau berlebih?</li>
+    </ol>
+  </aside>
+</div>
+<script src="shell.js" defer></script>
+</body>
+</html>

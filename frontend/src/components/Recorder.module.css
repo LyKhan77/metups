@@ -1,0 +1,128 @@
+.idle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+.consent {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  font: var(--type-body);
+  color: var(--ink);
+  cursor: pointer;
+}
+.consent input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--hairline-strong);
+  border-radius: var(--rounded-tag);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.consent input:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.consent input:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: 2px solid var(--on-primary);
+  border-top: 0;
+  border-right: 0;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.start {
+  align-self: flex-start;
+}
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 66ch;
+  padding: var(--space-md);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-media);
+  font: var(--type-body);
+  color: var(--ink-soft);
+}
+.error {
+  padding: 10px 14px;
+  border-radius: var(--rounded-row);
+  background: var(--signal-red-wash);
+  color: var(--signal-red);
+  font: var(--type-label);
+}
+
+/* Panel rekam: satu panel datar; tidak ada panel di dalam panel. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border-radius: var(--rounded-panel);
+  background: var(--surface);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal-red);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+.sync {
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.timer {
+  font: var(--type-timer);
+  letter-spacing: var(--type-timer-tracking);
+  color: var(--ink-bright);
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 72px;
+}
+.wave i {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.note {
+  max-width: 52ch;
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+}

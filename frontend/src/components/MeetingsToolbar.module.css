@@ -1,0 +1,116 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.search {
+  display: flex;
+  flex: 1 1 320px;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-pill);
+  background: var(--field-bg);
+  color: var(--ink-muted);
+  transition: border-color 0.18s, background 0.18s;
+}
+.search:hover {
+  border-color: var(--hairline-strong);
+}
+.search:focus-within {
+  border-color: var(--ink-soft);
+  background: var(--field-bg-focus);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: var(--type-body);
+  color: var(--ink-bright);
+}
+.search input::placeholder {
+  color: var(--ink-muted);
+}
+.search:has(input:focus-visible) {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+.chip::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--ink-muted);
+  border-bottom: 1.5px solid var(--ink-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.chip select {
+  appearance: none;
+  height: 36px;
+  max-width: 220px;
+  padding: 0 34px 0 14px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-pill);
+  background: transparent;
+  font: var(--type-label);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s;
+}
+.chip select:hover {
+  border-color: var(--hairline);
+  color: var(--ink-bright);
+}
+.chip select:focus-visible {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+.chip select option {
+  background: var(--surface-raised);
+  color: var(--ink-bright);
+}
+.toggle,
+.reset {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-pill);
+  background: transparent;
+  font: var(--type-label);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.toggle:hover,
+.reset:hover {
+  border-color: var(--hairline);
+  color: var(--ink-bright);
+}
+.toggle[aria-pressed="true"] {
+  background: var(--hairline);
+  border-color: var(--hairline);
+  color: var(--ink-bright);
+}
+.toggle:focus-visible,
+.reset:focus-visible {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+.reset {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

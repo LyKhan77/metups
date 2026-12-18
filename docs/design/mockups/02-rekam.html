@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapat baru · Metups (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockups.css"><link rel="stylesheet" href="persona.css">
+<script src="persona.js" defer></script><script src="shell.js" defer></script>
+<style>
+  .new{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start}
+  .rec{padding:32px;display:flex;flex-direction:column;gap:24px}
+  .rec-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .rec-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .timer{font:400 64px/64px var(--sans);letter-spacing:-1.6px;color:var(--ink-bright);font-variant-numeric:tabular-nums}
+  .wave{height:72px;display:flex;align-items:center;gap:3px}
+  .wave i{flex:1;min-width:2px;border-radius:2px;background:var(--primary);height:var(--h,10%)}
+  .wave i.fut{background:var(--hair-strong)}
+  .rec-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .meter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-muted)}
+  .meter .bar{width:120px}
+  .drop{border:1.5px dashed var(--hair-strong);border-radius:20px;padding:44px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .file{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:16px;border-radius:16px;background:rgba(255,255,255,.04)}
+  .priv{display:flex;gap:12px;font-size:13px;line-height:20px;color:var(--ink-soft);padding:16px;border-radius:16px;border:1px solid var(--hair-soft)}
+  .prow{grid-template-columns:auto minmax(0,1fr) auto;padding:12px 4px}
+  @media (max-width:1180px){.new{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="rekam">
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main"><div class="page">
+    <header class="page-head">
+      <div><h1 class="t-page">Rapat baru</h1><p class="t-lead">Rekam langsung atau upload file. Pemrosesan berjalan di background setelah selesai.</p></div>
+      <div class="seg" role="group" aria-label="Sumber audio">
+        <button id="b-rec" aria-pressed="true">Rekam di browser</button><button id="b-up" aria-pressed="false">Upload file</button>
+      </div>
+    </header>
+
+    <div class="new">
+      <section>
+        <div class="field" style="margin-bottom:24px"><label for="jd">Judul rapat</label><input id="jd" class="input" value="Sinkron Mingguan Dukungan"></div>
+
+        <div id="p-rec" class="panel rec">
+          <div class="rec-top">
+            <span class="chip chip-red"><i class="rec-dot"></i>Merekam</span>
+            <div style="display:flex;align-items:center;gap:10px;color:var(--ink-muted)">
+              <i data-ic="mic" data-s="18"></i>
+              <label class="sr" for="mic">Mikrofon</label>
+              <select id="mic" class="select" style="width:250px;height:36px;font-size:14px"><option>Array Mic (Realtek)</option><option>Mikrofon USB Ruang Rapat</option></select>
+            </div>
+          </div>
+          <div class="timer num" id="timer" role="timer" aria-label="Durasi rekaman">00:14:52</div>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <div class="rec-foot">
+            <div class="meter"><span>Sinyal baik</span><div class="bar" aria-hidden="true"><i style="width:58%;background:var(--green)"></i></div></div>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-ghost btn-icon" aria-label="Jeda rekaman"><i data-ic="pause"></i></button>
+              <button class="btn btn-primary btn-lg"><i data-ic="stop" data-s="18"></i>Selesai &amp; proses</button>
+            </div>
+          </div>
+          <p class="small muted">Rekaman dikirim per potongan, jadi tidak hilang bila koneksi putus. Transkrip dibuat setelah kamu menekan selesai.</p>
+        </div>
+
+        <div id="p-up" hidden>
+          <div class="drop">
+            <i data-ic="upload" data-s="28"></i>
+            <div class="t-sec">Seret file rekaman ke sini</div>
+            <p class="small muted">mp3, wav, m4a, mp4, webm · maksimal 3 jam</p>
+            <button class="btn btn-ghost">Pilih file</button>
+          </div>
+          <div class="file" style="margin-top:16px">
+            <span class="av lg s0"><i data-ic="voice" data-s="18"></i></span>
+            <div><div class="row-title" style="font-size:15px">sinkron-dukungan-15des.m4a</div>
+              <div class="bar" style="margin:8px 0 6px" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progres upload"><i style="width:38%"></i></div>
+              <div class="row-meta num">Mengunggah · 15,6 dari 41,2 MB</div></div>
+            <button class="btn btn-ghost btn-sm">Batalkan</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn btn-primary btn-lg" disabled>Mulai proses</button></div>
+        </div>
+
+        <label class="check" style="margin-top:24px"><input type="checkbox" checked><span>Semua peserta sudah diberi tahu bahwa rapat ini direkam.</span></label>
+      </section>
+
+      <aside aria-label="Peserta">
+        <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><h2 class="t-sec">Peserta</h2><button class="btn btn-ghost btn-sm"><i data-ic="plus" data-s="14"></i>Tambah</button></div>
+        <div class="rows">
+          <div class="row prow"><span class="av s1">RW</span><div><div class="row-title" style="font-size:15px">Rani Wulandari <span class="muted" style="font-weight:400">· kamu</span></div></div><span class="chip chip-green">Suara terdaftar</span></div>
+          <div class="row prow"><span class="av s2">DP</span><div class="row-title" style="font-size:15px">Dimas Pratama</div><span class="chip chip-green">Suara terdaftar</span></div>
+          <div class="row prow"><span class="av s3">SM</span><div class="row-title" style="font-size:15px">Sinta Maharani</div><span class="chip chip-green">Suara terdaftar</span></div>
+          <div class="row prow"><span class="av s4">BS</span><div class="row-title" style="font-size:15px">Budi Santoso</div><span class="chip chip-amber">Belum daftar suara</span></div>
+        </div>
+        <p class="help" style="margin:12px 4px 24px">Peserta menentukan siapa yang boleh melihat rekap. Suara yang belum terdaftar muncul sebagai "Pembicara N" dan bisa kamu beri nama setelahnya.</p>
+        <div class="priv"><i data-ic="shield" data-s="20"></i><div>Audio diproses di server ini dan tidak dikirim keluar. Hanya teks transkrip yang dikirim ke model AI di <b class="num" style="font-weight:500;color:var(--ink)">192.168.1.20</b> (jaringan lokal).</div></div>
+      </aside>
+    </div>
+  </div></main>
+</div>
+<script>
+window.addEventListener('load',()=>{
+  const wave=document.getElementById('wave');
+  const N=96, rnd=i=>Math.abs(Math.sin(i*12.9898)*43758.5453)%1;
+  for(let i=0;i<N;i++){const b=document.createElement('i');b.style.setProperty('--h',(8+rnd(i)*(i>60?70:84))+'%');if(i>70)b.classList.add('fut');wave.appendChild(b)}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) setInterval(()=>{const bs=[...wave.children];bs.slice(54,71).forEach((b,k)=>b.style.setProperty('--h',(10+Math.random()*80)+'%'))},180);
+  let s=14*60+52;const t=document.getElementById('timer');
+  if(!reduce) setInterval(()=>{s++;t.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')},1000);
+  const r=document.getElementById('b-rec'),u=document.getElementById('b-up'),pr=document.getElementById('p-rec'),pu=document.getElementById('p-up');
+  function sel(rec){r.setAttribute('aria-pressed',rec);u.setAttribute('aria-pressed',!rec);pr.hidden=!rec;pu.hidden=rec}
+  r.onclick=()=>sel(true);u.onclick=()=>sel(false);
+});
+</script>
+</body>
+</html>

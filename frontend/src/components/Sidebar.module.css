@@ -1,0 +1,154 @@
+.side {
+  background: var(--canvas);
+  border-radius: var(--rounded-panel);
+  padding: 20px var(--space-sm) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  overflow: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px var(--space-sm) 18px;
+  font: 600 19px/1.2 var(--font-sans);
+  letter-spacing: -0.4px;
+  color: var(--ink-bright);
+}
+.brand svg {
+  flex: none;
+}
+
+/* Tombol Rekam: gaya aura ada di Button (variant="aura"); di sini hanya penempatan. */
+.side .rekam {
+  width: 100%;
+  margin: 0 0 14px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--rounded-pill);
+  font: var(--type-label);
+  color: var(--ink-muted);
+  transition: background 0.18s var(--ease), color 0.18s;
+}
+a.link:hover {
+  background: var(--row-hover);
+  color: var(--ink);
+}
+.link[aria-current="page"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--space-sm);
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font: 600 11px/1 var(--font-sans);
+  color: var(--ink-bright);
+  background: var(--surface-raised);
+  border: 1.5px solid var(--speaker-unknown);
+}
+.who {
+  min-width: 0;
+  flex: 1;
+}
+.who b {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.who span {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.logout {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 0;
+  border-radius: var(--rounded-pill);
+  background: none;
+  color: var(--ink-muted);
+  transition: background 0.18s, color 0.18s;
+}
+.logout:hover {
+  background: var(--row-hover);
+  color: var(--ink-bright);
+}
+
+/* Sempit: sidebar menjadi kolom ikon. Label disembunyikan secara visual, tetap terbaca pembaca layar. */
+@media (max-width: 1100px) {
+  .label,
+  .who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .link {
+    justify-content: center;
+    padding: 0;
+  }
+  .side .rekam {
+    padding: 0;
+  }
+  .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .me {
+    flex-direction: column;
+    padding-inline: 0;
+  }
+}
+
+.locale {
+  align-self: flex-start;
+  margin: var(--space-xs) var(--space-sm) 0;
+}

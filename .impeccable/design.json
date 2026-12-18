@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T04:50:19.103Z",
+  "title": "Design System: Metups",
+  "extensions": {
+    "colorMeta": {
+      "frame-black": {
+        "role": "neutral",
+        "displayName": "Bingkai Hitam",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b3b3b3",
+          "#d1d1d1",
+          "#f0f0f0"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Malam Layar",
+        "canonical": "#101012",
+        "tonalRamp": [
+          "#252528",
+          "#3d3d43",
+          "#54545f",
+          "#6c6c7a",
+          "#8e8e9a",
+          "#aeaeb7",
+          "#cfcfd3",
+          "#efeff0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Grafit Panel",
+        "canonical": "#18181b",
+        "tonalRamp": [
+          "#252528",
+          "#3d3d43",
+          "#54545f",
+          "#6c6c7a",
+          "#8e8e9a",
+          "#aeaeb7",
+          "#cfcfd3",
+          "#efeff0"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Grafit Terangkat",
+        "canonical": "#202024",
+        "tonalRamp": [
+          "#252528",
+          "#3d3d43",
+          "#54545f",
+          "#6c6c7a",
+          "#8e8e9a",
+          "#aeaeb7",
+          "#cfcfd3",
+          "#efeff0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Gading",
+        "canonical": "#ebe6da",
+        "tonalRamp": [
+          "#2e291f",
+          "#504630",
+          "#74643f",
+          "#958151",
+          "#b4a174",
+          "#c8bb9d",
+          "#dbd5c7",
+          "#f2f1ee"
+        ]
+      },
+      "ink-bright": {
+        "role": "neutral",
+        "displayName": "Gading Terang",
+        "canonical": "#f7f2e7",
+        "tonalRamp": [
+          "#332b1a",
+          "#5b4a25",
+          "#866a2d",
+          "#ac8839",
+          "#c9a85e",
+          "#d7c08e",
+          "#e1d7c1",
+          "#f3f1ec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Perak",
+        "canonical": "#bdb8ac",
+        "tonalRamp": [
+          "#292723",
+          "#46423a",
+          "#635d4f",
+          "#807866",
+          "#a09988",
+          "#bbb6aa",
+          "#d5d3cd",
+          "#f1f0ef"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Abu Hangat",
+        "canonical": "#8f8b80",
+        "tonalRamp": [
+          "#282725",
+          "#43413c",
+          "#5f5c54",
+          "#7a766c",
+          "#9b978d",
+          "#b7b5ae",
+          "#d3d2cf",
+          "#f0f0ef"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Gading",
+        "canonical": "#efe9dc",
+        "tonalRamp": [
+          "#302a1d",
+          "#54472c",
+          "#7a6538",
+          "#9e8248",
+          "#bca36c",
+          "#cebc97",
+          "#ddd6c5",
+          "#f2f1ed"
+        ]
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "Malam Layar (teks di atas gading)",
+        "canonical": "#101012",
+        "tonalRamp": [
+          "#252528",
+          "#3d3d43",
+          "#54545f",
+          "#6c6c7a",
+          "#8e8e9a",
+          "#aeaeb7",
+          "#cfcfd3",
+          "#efeff0"
+        ]
+      },
+      "aura-pink": {
+        "role": "secondary",
+        "displayName": "Aura Merah Muda",
+        "canonical": "#ff4f8b",
+        "tonalRamp": [
+          "#3f0d1e",
+          "#760a2f",
+          "#b3003d",
+          "#e6004e",
+          "#ff2972",
+          "#fb6a9b",
+          "#f2b1c7",
+          "#f7e9ed"
+        ]
+      },
+      "aura-orange": {
+        "role": "secondary",
+        "displayName": "Aura Oranye",
+        "canonical": "#ff9a3d",
+        "tonalRamp": [
+          "#3f250d",
+          "#763e0a",
+          "#b35600",
+          "#e66e00",
+          "#ff8f29",
+          "#fbb06a",
+          "#f2d0b1",
+          "#f7efe9"
+        ]
+      },
+      "aura-gold": {
+        "role": "secondary",
+        "displayName": "Aura Emas",
+        "canonical": "#f5b942",
+        "tonalRamp": [
+          "#3d2e10",
+          "#70500f",
+          "#aa7409",
+          "#da950c",
+          "#f4b434",
+          "#f4c871",
+          "#eedbb4",
+          "#f6f2e9"
+        ]
+      },
+      "aura-magenta": {
+        "role": "secondary",
+        "displayName": "Aura Magenta",
+        "canonical": "#c13bd6",
+        "tonalRamp": [
+          "#321637",
+          "#5a1c63",
+          "#841f94",
+          "#a928be",
+          "#c74eda",
+          "#d583e2",
+          "#e1bce6",
+          "#f3ebf4"
+        ]
+      },
+      "signal-green": {
+        "role": "semantic",
+        "displayName": "Hijau Siap",
+        "canonical": "#5fd49a",
+        "tonalRamp": [
+          "#183526",
+          "#215f40",
+          "#268d5a",
+          "#31b573",
+          "#56d294",
+          "#89dcb3",
+          "#bee4d1",
+          "#ecf4f0"
+        ]
+      },
+      "signal-amber": {
+        "role": "semantic",
+        "displayName": "Kuning Perlu Dicek",
+        "canonical": "#f5b942",
+        "tonalRamp": [
+          "#3d2e10",
+          "#70500f",
+          "#aa7409",
+          "#da950c",
+          "#f4b434",
+          "#f4c871",
+          "#eedbb4",
+          "#f6f2e9"
+        ]
+      },
+      "signal-red": {
+        "role": "semantic",
+        "displayName": "Merah Bahaya/Merekam",
+        "canonical": "#ff7a6b",
+        "tonalRamp": [
+          "#3f120d",
+          "#76150a",
+          "#b31200",
+          "#e61700",
+          "#ff3f29",
+          "#fb796a",
+          "#f2b7b1",
+          "#f7eae9"
+        ]
+      },
+      "speaker-gold": {
+        "role": "tertiary",
+        "displayName": "Emas Suara",
+        "canonical": "#f2b95c",
+        "tonalRamp": [
+          "#3b2b11",
+          "#6e4b12",
+          "#a56c0d",
+          "#d58a11",
+          "#efaa39",
+          "#f0c175",
+          "#edd8b5",
+          "#f6f1ea"
+        ]
+      },
+      "speaker-coral": {
+        "role": "tertiary",
+        "displayName": "Koral Suara",
+        "canonical": "#f0806f",
+        "tonalRamp": [
+          "#3a1712",
+          "#6c1f14",
+          "#a22411",
+          "#d02e16",
+          "#eb543d",
+          "#ed8778",
+          "#ecbeb7",
+          "#f6ebea"
+        ]
+      },
+      "speaker-teal": {
+        "role": "tertiary",
+        "displayName": "Teal Suara",
+        "canonical": "#62cdb9",
+        "tonalRamp": [
+          "#19332e",
+          "#245c51",
+          "#2b8776",
+          "#37ae98",
+          "#5dcbb7",
+          "#8dd8ca",
+          "#c0e2dc",
+          "#ecf3f2"
+        ]
+      },
+      "speaker-lilac": {
+        "role": "tertiary",
+        "displayName": "Lilac Suara",
+        "canonical": "#aa9df4",
+        "tonalRamp": [
+          "#18123a",
+          "#21146b",
+          "#2712a0",
+          "#3317ce",
+          "#583ee9",
+          "#8a78ed",
+          "#bfb7eb",
+          "#eceaf5"
+        ]
+      },
+      "speaker-sky": {
+        "role": "tertiary",
+        "displayName": "Langit Suara",
+        "canonical": "#6fb6f0",
+        "tonalRamp": [
+          "#12283a",
+          "#14446c",
+          "#1161a2",
+          "#167cd0",
+          "#3d9deb",
+          "#78b8ed",
+          "#b7d4ec",
+          "#eaf0f6"
+        ]
+      },
+      "speaker-unknown": {
+        "role": "tertiary",
+        "displayName": "Abu Tanpa Nama",
+        "canonical": "#8f8b80",
+        "tonalRamp": [
+          "#282725",
+          "#43413c",
+          "#5f5c54",
+          "#7a766c",
+          "#9b978d",
+          "#b7b5ae",
+          "#d3d2cf",
+          "#f0f0ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sapaan Beranda dan nama Comi. Serif tipis, minimal 24px."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Judul halaman dan judul rapat."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Judul bagian dalam halaman."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Judul baris daftar."
+      },
+      "body-long": {
+        "displayName": "Body Long",
+        "purpose": "Rekap dan jawaban Comi, maksimum 66ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Transkrip, formulir, tabel."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tombol, navigasi, label field."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tag, kutipan, stempel waktu."
+      },
+      "timer": {
+        "displayName": "Timer",
+        "purpose": "Durasi rekaman, tabular-nums."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Panel dan baris datar; kedalaman dari lapisan nada dan garis rambut."
+      },
+      {
+        "name": "aura-glow",
+        "value": "blur(13px) + butiran feTurbulence",
+        "purpose": "Aura Comi di belakang karakter."
+      },
+      {
+        "name": "prompt-side-glow",
+        "value": "blur(30px) emas dan merah muda, opacity .28",
+        "purpose": "Semburat di sisi kotak tanya."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Transisi hover/aktif 150-250ms."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(.34,1.45,.5,1)",
+        "purpose": "Perubahan wujud Comi (makhluk ↔ inti), 850ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "laptop",
+        "value": "1100px"
+      },
+      {
+        "name": "stack",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama satu per area: pil gading.",
+      "html": "<button class=\"ds-btn-primary\">Simpan perubahan</button>",
+      "css": ".ds-btn-primary{height:40px;padding:0 18px;border-radius:9999px;border:1px solid transparent;background:#efe9dc;color:#101012;font:500 15px/24px \"Inter Tight\",system-ui,sans-serif;cursor:pointer;transition:background .18s,transform .18s}.ds-btn-primary:hover{background:#fff8ea}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #f7f2e7;outline-offset:2px}"
+    },
+    {
+      "name": "Aura Button (Rekam)",
+      "kind": "button",
+      "refersTo": "button-aura",
+      "description": "Satu-satunya tombol berwarna. Hanya untuk Rekam rapat.",
+      "html": "<button class=\"ds-btn-aura\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3\"/></svg>Rekam rapat</button>",
+      "css": ".ds-btn-aura{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 26px;border-radius:9999px;border:0;background:linear-gradient(100deg,#ff4f8b,#ff9a3d);color:#1a0b08;font:600 16px/24px \"Inter Tight\",system-ui,sans-serif;cursor:pointer}.ds-btn-aura:hover{filter:brightness(1.07)}.ds-btn-aura:focus-visible{outline:2px solid #f7f2e7;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Aksi sekunder: pil transparan dengan garis rambut.",
+      "html": "<button class=\"ds-btn-ghost\">Ekspor .md</button>",
+      "css": ".ds-btn-ghost{height:40px;padding:0 18px;border-radius:9999px;border:1px solid rgba(255,255,255,.08);background:none;color:#f7f2e7;font:500 15px/24px \"Inter Tight\",system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}.ds-btn-ghost:hover{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12)}.ds-btn-ghost:focus-visible{outline:2px solid #f7f2e7;outline-offset:2px}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "tag-success",
+      "description": "Tag status 20px, wash 15% dari warna statusnya.",
+      "html": "<span class=\"ds-tag ds-tag-ok\">Selesai</span> <span class=\"ds-tag ds-tag-warn\">1 belum dikenali</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;font:500 12px/16px \"Inter Tight\",system-ui,sans-serif}.ds-tag-ok{background:rgba(95,212,154,.15);color:#5fd49a}.ds-tag-warn{background:rgba(245,185,66,.15);color:#f5b942}"
+    },
+    {
+      "name": "Citation",
+      "kind": "chip",
+      "refersTo": "citation",
+      "description": "Kutipan sumber dengan titik warna pembicara. Klik melompat ke transkrip.",
+      "html": "<button class=\"ds-cite\"><i></i><span>31:42 · Dimas</span></button>",
+      "css": ".ds-cite{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:9999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#bdb8ac;font:500 12px/1 \"Inter Tight\",system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,color .15s,border-color .15s}.ds-cite i{width:6px;height:6px;border-radius:50%;background:#f0806f}.ds-cite:hover{background:rgba(255,255,255,.1);color:#f7f2e7;border-color:rgba(255,255,255,.2)}.ds-cite:focus-visible{outline:2px solid #f7f2e7;outline-offset:2px}"
+    },
+    {
+      "name": "Speaker Avatar",
+      "kind": "custom",
+      "refersTo": "speaker-coral",
+      "description": "Identitas pembicara: isi 20% warna orang, garis penuh, inisial.",
+      "html": "<span class=\"ds-av\">DP</span> <span class=\"ds-av ds-av-unk\">?</span>",
+      "css": ".ds-av{--c:#f0806f;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 20%,#18181b);color:#f7f2e7;font:600 11px/1 \"Inter Tight\",system-ui,sans-serif}.ds-av-unk{--c:#8f8b80;border-style:dashed;background:transparent;color:#8f8b80}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Kolom isian 44px dengan garis rambut; fokus menguatkan garis.",
+      "html": "<input class=\"ds-input\" value=\"http://192.168.1.20:8080/v1\">",
+      "css": ".ds-input{height:44px;width:260px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f7f2e7;font:400 15px \"Inter Tight\",system-ui,sans-serif;transition:border-color .18s,background .18s}.ds-input:hover{border-color:rgba(255,255,255,.2)}.ds-input:focus{outline:none;border-color:#bdb8ac;background:rgba(255,255,255,.06)}"
+    },
+    {
+      "name": "Active Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Item sidebar aktif: pil gading dengan teks gelap.",
+      "html": "<a class=\"ds-nav ds-nav-on\" href=\"#\">Beranda</a> <a class=\"ds-nav\" href=\"#\">Rapat</a>",
+      "css": ".ds-nav{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:9999px;color:#8f8b80;font:500 14px/20px \"Inter Tight\",system-ui,sans-serif;text-decoration:none;transition:background .18s,color .18s}.ds-nav:hover{background:rgba(255,255,255,.035);color:#ebe6da}.ds-nav-on{background:#efe9dc;color:#101012}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Panel grafit datar 24px, satu tingkat, tanpa bayangan.",
+      "html": "<div class=\"ds-panel\"><b>Voice print</b><p>1 dari 3 kalimat terekam</p></div>",
+      "css": ".ds-panel{width:260px;padding:24px;border-radius:24px;background:#18181b;color:#ebe6da;font:400 15px/22px \"Inter Tight\",system-ui,sans-serif}.ds-panel b{display:block;font:500 18px/28px \"Inter Tight\",system-ui,sans-serif;color:#f7f2e7}.ds-panel p{margin:8px 0 0;color:#8f8b80;font-size:13px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ruang Dengar di Tepi Cakrawala",
+    "overview": "Metups adalah ruangan gelap tempat orang mendengarkan kembali rapat mereka. Kanvas hampir hitam, teks gading hangat, dan hampir tidak ada warna kecuali dua sumber cahaya: suara manusia (tiap pembicara punya warna sendiri di avatar, kutipan, dan garis audio) dan Comi, makhluk lubang hitam kosmik yang menjadi wajah AI Assistant. Cakram akresi pink-oranye milik Comi adalah satu-satunya gradasi berwarna di seluruh produk selain tombol Rekam.\n\nSistem ini diwarisi dari template DESIGN.md Suno (listening room) lalu disesuaikan menjadi alat kerja. Serif hanya muncul pada sapaan dan judul besar; semua label, tabel, dan data memakai satu sans. Daftar berbaris menggantikan grid kartu. Warna sampul lagu diganti warna pembicara.",
+    "keyCharacteristics": [
+      "Kanvas hampir hitam (#101012) di bingkai hitam (#000000), panel membulat 24px",
+      "Teks gading hangat, tidak pernah putih murni",
+      "Satu aksi utama per area: pil gading",
+      "Aura pink-oranye hanya untuk Rekam dan Comi",
+      "Warna pembicara membawa identitas manusia ke seluruh layar",
+      "Serif tipis besar untuk sapaan, satu sans untuk semua fungsi",
+      "Daftar berbaris dan panel datar, tanpa bayangan kartu"
+    ],
+    "rules": [
+      {
+        "name": "The Two Lights Rule",
+        "body": "Warna tersaturasi hanya datang dari dua sumber: manusia (warna pembicara) dan Comi (aura). Jika sebuah elemen bukan keduanya, ia gading atau abu.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gradient Rule",
+        "body": "Gradasi pink-oranye hanya untuk tombol Rekam dan Comi. Tidak untuk banner, tag, atau latar kartu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Ink Rule",
+        "body": "Teks tidak pernah #ffffff. Gading hangat menjaga ruangan tetap hangat.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Ceiling Rule",
+        "body": "Serif hanya untuk sapaan dan nama Comi, minimal 24px. Tidak di tombol, tabel, label, atau data.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Semua stempel waktu, durasi, dan angka yang berubah memakai font-variant-numeric: tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Panel Rule",
+        "body": "Panel dan baris datar saat diam. Hover menaikkan satu lapis nada, bukan bayangan.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do biarkan kanvas #101012 dan warna datang dari pembicara dan Comi.",
+      "Do beri satu pil gading sebagai aksi utama tiap area.",
+      "Do pakai serif tipis hanya untuk sapaan dan nama Comi (≥24px).",
+      "Do pasang kutipan pada setiap poin rekap dan setiap klaim Comi, lengkap dengan titik warna pembicara.",
+      "Do gambar kontur dengan garis rambut putih transparan.",
+      "Do tampilkan status dengan tag 20px (radius 6px, wash 15%), dan beri tahu ke mana data pergi (tag \"Jaringan lokal\").",
+      "Do hormati prefers-reduced-motion dan beri teks status untuk pembaca layar pada Comi."
+    ],
+    "donts": [
+      "Don't pakai putih murni untuk teks.",
+      "Don't pakai gradasi pink-oranye selain di tombol Rekam dan Comi.",
+      "Don't menebalkan serif atau memakainya di bawah 24px atau di label dan data.",
+      "Don't menambah bayangan kartu atau menumpuk panel di dalam panel.",
+      "Don't membuat tombol atau tautan navigasi bersudut tajam.",
+      "Don't menaruh gradasi pada teks.",
+      "Don't memakai warna pembicara untuk dekorasi atau status. Warna itu berarti satu orang.",
+      "Don't menjadikan Comi layar error: ketiadaan data dinyatakan lewat wujud \"tak ketemu\" dan kalimat jujur."
+    ]
+  }
+}

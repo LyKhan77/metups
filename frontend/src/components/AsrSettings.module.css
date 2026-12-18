@@ -1,0 +1,103 @@
+.section {
+  max-width: 920px;
+}
+.heading {
+  font: var(--type-section-title);
+  color: var(--ink-bright);
+}
+.sub {
+  margin: var(--space-xs) 0 var(--space-lg);
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.muted {
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+.lock {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-row);
+  background: var(--signal-amber-wash);
+  color: var(--ink);
+  font: var(--type-body);
+}
+.hardware {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-row);
+  font: var(--type-body);
+  color: var(--ink);
+}
+.hardware p {
+  margin: 0;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-body);
+}
+.table th {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: left;
+  font: var(--type-caption);
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--hairline);
+}
+.table td {
+  padding: var(--space-sm);
+  vertical-align: top;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.table tr[data-picked] td {
+  background: var(--row-hover);
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+}
+.name {
+  font-weight: 500;
+  color: var(--ink-bright);
+}
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxs);
+  margin-left: var(--space-xs);
+}
+.reason {
+  display: block;
+  margin-top: var(--space-xxs);
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+.legend {
+  margin: var(--space-sm) 0 var(--space-lg);
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+.ok {
+  color: var(--signal-green);
+  font: var(--type-label);
+}
+.fail {
+  display: block;
+  color: var(--signal-red);
+  font: var(--type-caption);
+}

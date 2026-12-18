@@ -1,0 +1,86 @@
+.composer {
+  position: sticky;
+  bottom: 0;
+  margin-top: var(--space-section);
+  padding: var(--space-lg) 0 20px;
+  background: linear-gradient(to top, var(--canvas) 78%, transparent);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.chip {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--rounded-pill);
+  background: var(--field-bg);
+  font: var(--type-label);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.chip:hover:not(:disabled) {
+  background: var(--hairline-soft);
+  color: var(--ink-bright);
+}
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.prompt {
+  position: relative;
+  padding: 14px 14px 12px 20px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 20px;
+  background: var(--field-bg-focus);
+  backdrop-filter: blur(14px);
+}
+.prompt:focus-within {
+  border-color: var(--ink-soft);
+}
+.prompt textarea {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: none;
+  font: 400 1.0625rem/28px 'Inter Tight', system-ui, sans-serif;
+  color: var(--ink-bright);
+}
+.prompt textarea::placeholder {
+  color: var(--ink-muted);
+}
+.prompt textarea:disabled {
+  opacity: 0.6;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+.send {
+  width: 40px;
+  padding: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

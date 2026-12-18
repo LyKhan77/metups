@@ -1,0 +1,179 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-body);
+}
+.table th {
+  padding: 0 var(--space-sm) var(--space-sm);
+  text-align: left;
+  font: var(--type-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.18s;
+}
+.sort:hover,
+th[aria-sort="ascending"] .sort,
+th[aria-sort="descending"] .sort {
+  color: var(--ink-bright);
+}
+.sort:focus-visible {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+  border-radius: var(--rounded-tag);
+}
+.arrow {
+  display: inline-block;
+  min-width: 1ch;
+}
+.table td {
+  padding: var(--space-sm);
+  border-top: 1px solid var(--hairline-soft);
+  color: var(--ink-soft);
+  vertical-align: middle;
+}
+.table tbody tr {
+  transition: background 0.18s;
+}
+.table tbody tr:hover {
+  background: var(--row-hover);
+}
+.table[aria-busy="true"] tbody {
+  opacity: 0.55;
+}
+.titleCell {
+  width: 100%;
+  min-width: 0;
+  max-width: 0; /* dengan width: 100% memaksa ellipsis pada kolom judul tanpa melebarkan tabel */
+}
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-row-title);
+  color: var(--ink-bright);
+}
+.title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.title:focus-visible {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+  border-radius: var(--rounded-tag);
+}
+.note {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+.date {
+  white-space: nowrap;
+}
+.stack {
+  display: inline-flex;
+  align-items: center;
+}
+.stack > * + * {
+  margin-left: -6px;
+}
+.stack > * {
+  box-shadow: 0 0 0 2px var(--canvas);
+}
+.more {
+  display: inline-grid;
+  place-items: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: var(--rounded-pill);
+  background: var(--surface-raised);
+  font: var(--type-caption);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-md);
+    row-gap: 6px;
+    padding: 14px 8px;
+    border-top: 1px solid var(--hairline-soft);
+  }
+  .table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  /* Sel diletakkan menurut kelasnya, bukan urutannya: kolom pilih di depan tak boleh menggeser yang lain. */
+  .table td.titleCell {
+    grid-column: 1 / -1;
+    max-width: none;
+    padding-right: 36px; /* ruang untuk kotak pilih di pojok kanan atas kartu */
+  }
+  .table td.cDate {
+    grid-column: 1;
+    align-self: center;
+    min-width: 0;
+  }
+  .date {
+    white-space: normal;
+  }
+  .table td.cDuration,
+  .table td.cTasks {
+    display: none;
+  }
+  .table td.cPeople {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .table td.cStatus {
+    grid-column: 1 / -1;
+  }
+  .table td.pick {
+    position: absolute;
+    top: 14px;
+    right: 8px;
+    width: auto;
+  }
+}
+
+.pick {
+  width: 1%;
+  padding-right: 0;
+  white-space: nowrap;
+}
+.pick input {
+  accent-color: var(--primary);
+}

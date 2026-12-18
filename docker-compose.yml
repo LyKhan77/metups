@@ -1,0 +1,98 @@
+x-backend-env: &backend-env
+  SECRET_KEY: ${SECRET_KEY:?Isi SECRET_KEY di .env (lihat .env.example)}
+  DATABASE_URL: postgresql+psycopg://metups:metups@db:5432/metups
+  DATA_DIR: /data
+  TZ: ${TZ:-Asia/Jakarta}
+  COOKIE_SECURE: ${COOKIE_SECURE:-true}  # false bila diakses lewat http biasa
+  PROVIDERS_MODE: ${PROVIDERS_MODE:-real}
+  ASR_MODEL: ${ASR_MODEL:-large-v3-turbo}
+  ASR_DEVICE: ${ASR_DEVICE:-auto}
+  ASR_COMPUTE_TYPE: ${ASR_COMPUTE_TYPE:-int8}
+  ASR_LANGUAGE: ${ASR_LANGUAGE:-}  # kosong = deteksi otomatis
+  HF_TOKEN: ${HF_TOKEN:-}  # pyannote; kosong = satu pembicara
+  HF_HOME: /data/hf  # cache model di volume appdata agar tak diunduh ulang saat kontainer dibuat ulang
+  HF_HUB_DISABLE_XET: ${HF_HUB_DISABLE_XET:-1}  # unduhan model lewat Xet macet tanpa galat di kontainer (CPU 0%, 2,8 MB dalam 10 menit); HTTP biasa jalan
+
+services:
+  db:
+    restart: unless-stopped
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: metups
+      POSTGRES_PASSWORD: metups
+      POSTGRES_DB: metups
+    ports:
+      - "127.0.0.1:5433:5432"  # hanya loopback: tes dari host memakainya; jangan buka ke jaringan (sandi bawaan)
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metups -d metups"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    restart: unless-stopped
+    build: ./backend
+    image: metups-backend
+    environment:
+      <<: *backend-env
+      ASR_DEVICE: auto  # api tak punya GPU, tetapi pendaftaran suara (pyannote) jalan di sini; ASR_DEVICE=cuda dari .env hanya untuk worker
+    volumes:
+      - appdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  worker:
+    restart: unless-stopped
+    image: metups-backend  # dibangun oleh layanan api
+    command: ["python", "-m", "metups.worker"]
+    environment: *backend-env
+    volumes:
+      - appdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy  # api menjalankan migrasi lebih dulu
+
+  web:
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      args:
+        API_ORIGIN: http://api:8000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"  # hanya loopback; akses dari jaringan lewat proxy HTTPS
+    depends_on:
+      api:
+        condition: service_healthy
+
+  proxy:
+    restart: unless-stopped
+    image: caddy:2
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - api
+      - web
+
+volumes:
+  dbdata:
+  appdata:
+  caddydata:
+  caddyconfig:

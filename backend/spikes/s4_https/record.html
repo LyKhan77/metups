@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spike S4: uji rekam mikrofon</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.6rem 1.2rem}pre{background:#eee;padding:.6rem;white-space:pre-wrap}</style>
+<h1>Uji rekam 5 detik</h1>
+<p>Secure context: <b id="secure"></b> (harus <code>true</code> agar mikrofon diminta).</p>
+<button id="go">Rekam 5 detik</button>
+<p id="status" role="status"></p>
+<audio id="player" controls hidden></audio>
+<pre id="log"></pre>
+<script>
+const $ = (id) => document.getElementById(id);
+const log = (t) => ($("log").textContent += t + "\n");
+$("secure").textContent = String(window.isSecureContext);
+log("Halaman: " + location.href);
+$("go").onclick = async () => {
+  if (!navigator.mediaDevices) {
+    $("status").textContent = "GAGAL: navigator.mediaDevices tidak ada. Halaman bukan secure context (pakai HTTPS dan percayai CA).";
+    return log("mediaDevices undefined");
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const rec = new MediaRecorder(stream);
+    const chunks = [];
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(chunks, { type: rec.mimeType });
+      $("player").src = URL.createObjectURL(blob);
+      $("player").hidden = false;
+      $("status").textContent = "Selesai: " + blob.size + " byte (" + rec.mimeType + "). Putar untuk memastikan suara terekam.";
+      log("OK " + blob.size + " byte, " + rec.mimeType);
+    };
+    rec.start();
+    $("status").textContent = "Merekam… bicara sekarang.";
+    setTimeout(() => rec.stop(), 5000);
+  } catch (e) {
+    $("status").textContent = "GAGAL: " + e.name + " (" + e.message + ")";
+    log(e.name + ": " + e.message);
+  }
+};
+</script>
+</html>

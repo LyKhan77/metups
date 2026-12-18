@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beranda · Metups (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockups.css"><link rel="stylesheet" href="persona.css">
+<script src="persona.js" defer></script><script src="shell.js" defer></script>
+<style>
+  .home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+  .mrow{grid-template-columns:minmax(0,1fr) auto 168px 16px}
+  .mrow .go{color:var(--ink-muted);transition:transform .2s var(--ease),color .2s}
+  .mrow:hover .go{transform:translateX(3px);color:var(--ink-bright)}
+  .proc{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-soft)}
+  .tasks{display:flex;flex-direction:column;gap:18px;margin:16px 0 40px}
+  .tasks .check small{display:block;color:var(--ink-muted);font-size:13px;line-height:20px}
+  .ask{display:flex;flex-direction:column;gap:16px;transition:background .2s}
+  .ask:hover{background:var(--surface-2)}
+  .ask .chip-btn{height:32px;font-size:13px;padding:0 12px;text-align:left}
+  @media (max-width:1180px){.home{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="beranda">
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main"><div class="page">
+    <header class="page-head">
+      <div>
+        <h1 class="t-greet">Halo, Rani.</h1>
+        <p class="t-lead">Dua rapat kemarin sudah direkap. Satu pembicara menunggu kamu beri nama.</p>
+      </div>
+      <a class="btn btn-ghost" href="02-rekam.html"><i data-ic="upload" data-s="18"></i>Upload file</a>
+    </header>
+
+    <div class="home">
+      <section aria-labelledby="h-rapat">
+        <div class="sec-head">
+          <h2 class="t-sec" id="h-rapat">Rapat terbaru</h2>
+          <div class="seg" role="group" aria-label="Filter rapat">
+            <button aria-pressed="true">Semua</button><button aria-pressed="false">Milikku</button><button aria-pressed="false">Perlu dicek</button>
+          </div>
+        </div>
+        <div class="rows">
+          <a class="row mrow" href="03-rapat.html">
+            <div><div class="row-title">Review Desain Onboarding</div><div class="row-meta num">Sen, 14 Des · 14:00 · 48 mnt</div></div>
+            <span class="stack"><span class="av s1" title="Rani Wulandari">RW</span><span class="av s2" title="Dimas Pratama">DP</span><span class="av s3" title="Sinta Maharani">SM</span></span>
+            <span><span class="chip chip-green"><i data-ic="tick" data-s="12"></i>Selesai</span></span>
+            <i class="go" data-ic="chev" data-s="16"></i>
+          </a>
+          <a class="row mrow" href="03-rapat.html">
+            <div><div class="row-title">Sprint Planning Tim Produk</div><div class="row-meta num">Sen, 14 Des · 09:30 · 1 j 12 mnt</div></div>
+            <span class="stack"><span class="av s1">RW</span><span class="av s2">DP</span><span class="av s3">SM</span><span class="av s4">BS</span><span class="av s0 unk" title="Belum dikenali">?</span></span>
+            <span><span class="chip chip-amber"><i data-ic="alert" data-s="12"></i>1 belum dikenali</span></span>
+            <i class="go" data-ic="chev" data-s="16"></i>
+          </a>
+          <a class="row mrow" href="03-rapat.html" aria-busy="true">
+            <div><div class="row-title">Sinkron Mingguan Dukungan</div><div class="row-meta num">Sel, 15 Des · 10:00 · rekaman 34 mnt</div></div>
+            <span class="stack"><span class="av s3">SM</span><span class="av s4">BS</span></span>
+            <span class="proc"><span>Memisahkan pembicara · <span class="num">62%</span></span><span class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progres pemrosesan"><i style="width:62%"></i></span></span>
+            <i class="go" data-ic="chev" data-s="16"></i>
+          </a>
+          <a class="row mrow" href="03-rapat.html">
+            <div><div class="row-title">1-on-1 Rani &amp; Dimas</div><div class="row-meta num">Jum, 11 Des · 16:00 · 27 mnt</div></div>
+            <span class="stack"><span class="av s1">RW</span><span class="av s2">DP</span></span>
+            <span><span class="chip chip-green"><i data-ic="tick" data-s="12"></i>Selesai</span></span>
+            <i class="go" data-ic="chev" data-s="16"></i>
+          </a>
+          <a class="row mrow" href="03-rapat.html">
+            <div><div class="row-title">Retro Sprint 23</div><div class="row-meta num">Kam, 10 Des · 13:00 · 1 j 05 mnt</div></div>
+            <span class="stack"><span class="av s1">RW</span><span class="av s2">DP</span><span class="av s3">SM</span><span class="av s4">BS</span></span>
+            <span><span class="chip chip-green"><i data-ic="tick" data-s="12"></i>Selesai</span></span>
+            <i class="go" data-ic="chev" data-s="16"></i>
+          </a>
+        </div>
+      </section>
+
+      <aside aria-label="Untukmu">
+        <h2 class="t-sec">Tugas untukmu</h2>
+        <div class="tasks">
+          <label class="check"><input type="checkbox"><span>Tinjau prototipe alur daftar <span class="chip chip-amber" style="margin-left:6px">Besok</span><small class="num">16 Des · Review Desain Onboarding</small></span></label>
+          <label class="check"><input type="checkbox"><span>Siapkan skrip uji pengguna onboarding<small class="num">17 Des · Sprint Planning Tim Produk</small></span></label>
+          <label class="check"><input type="checkbox"><span>Balas daftar risiko rilis<small class="num">18 Des · Sprint Planning Tim Produk</small></span></label>
+          <label class="check done"><input type="checkbox" checked><span>Kirim notulen Retro Sprint 23<small class="num">Selesai 11 Des</small></span></label>
+        </div>
+
+        <a class="panel ask" href="04-assistant.html" aria-label="Buka percakapan dengan Comi">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span data-persona data-size="68"></span>
+            <div><div class="t-sec">Tanya Comi</div><p class="small muted">Asisten rapat. Menjawab dari rapat yang kamu hadiri.</p></div>
+          </div>
+          <div class="chips">
+            <span class="chip-btn">Apa hasil rapat kemarin?</span>
+            <span class="chip-btn">Tugasku minggu ini</span>
+          </div>
+        </a>
+      </aside>
+    </div>
+  </div></main>
+</div>
+</body>
+</html>

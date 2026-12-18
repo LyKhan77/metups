@@ -1,0 +1,8 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.body {
+  min-width: 0;
+}

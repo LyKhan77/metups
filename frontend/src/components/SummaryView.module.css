@@ -1,0 +1,120 @@
+.recap {
+  min-width: 0;
+}
+.sec {
+  margin-bottom: 44px;
+}
+.h {
+  margin-bottom: 14px;
+  font: var(--type-section-title);
+  color: var(--ink-bright);
+}
+.prose {
+  max-width: 66ch;
+  font: var(--type-body-long);
+  color: var(--ink);
+}
+.muted {
+  color: var(--ink-muted);
+}
+.topics {
+  display: flex;
+  flex-direction: column;
+}
+.topic {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xs);
+  border: 0;
+  border-top: 1px solid var(--hairline-soft);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font: var(--type-row-title);
+  color: var(--ink-bright);
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.topic:first-child {
+  border-top: 0;
+}
+.topic:hover {
+  background: var(--row-hover);
+  border-radius: var(--rounded-row);
+}
+.topic :global(.num) {
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 66ch;
+  font: var(--type-body-long);
+}
+.list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+.list li > svg {
+  margin-top: 3px;
+  color: var(--ink-muted);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-body);
+}
+.table th {
+  padding: 10px var(--space-sm);
+  border-bottom: 1px solid var(--hairline-soft);
+  font: var(--type-label);
+  color: var(--ink-muted);
+  text-align: left;
+}
+.table td {
+  padding: 14px var(--space-sm);
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: top;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.table tr[data-done] .task span {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+.task {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  cursor: pointer;
+}
+.task input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.unclear,
+.due {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.caption {
+  margin-top: var(--space-lg);
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}

@@ -1,0 +1,16 @@
+.row {
+  display: grid;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xs);
+  border-top: 1px solid var(--hairline-soft);
+  border-radius: 0;
+  transition: background 0.18s;
+}
+.row:first-child {
+  border-top: 0;
+}
+.link:hover {
+  background: var(--row-hover);
+  border-radius: var(--rounded-row);
+}

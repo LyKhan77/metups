@@ -1,0 +1,23 @@
+# Proxy HTTPS untuk Metups. Browser hanya mengizinkan mikrofon pada konteks aman, jadi akses dari perangkat lain
+# wajib lewat HTTPS; sertifikat berasal dari CA internal Caddy (langkah memercayainya: backend/spikes/s4_https/README.md).
+# SITE_ADDRESS: IP atau nama host yang dibuka dari perangkat lain (mis. 192.168.1.10); bawaan: localhost.
+{
+	# Klien yang membuka lewat IP tidak mengirim SNI, dan di balik NAT Docker alamat lokal koneksi bukan IP LAN.
+	default_sni {$SITE_ADDRESS:localhost}
+}
+
+{$SITE_ADDRESS:localhost} {
+	tls internal
+	encode zstd gzip
+
+	# API langsung ke FastAPI: unggahan besar dan aliran SSE (Comi) tidak perlu lewat Next.
+	handle /api/* {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

@@ -1,0 +1,23 @@
+.av {
+  --c: var(--speaker-unknown);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font: 600 11px/1 var(--font-sans);
+  color: var(--ink-bright);
+  background: color-mix(in srgb, var(--c) 20%, var(--surface));
+  border: 1.5px solid var(--c);
+}
+.lg {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+.unknown {
+  border-style: dashed;
+  color: var(--ink-muted);
+  background: transparent;
+}

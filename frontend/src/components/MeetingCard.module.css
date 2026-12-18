@@ -1,0 +1,85 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: var(--rounded-media);
+  background: var(--surface);
+  transition: background 0.18s;
+}
+.card:hover {
+  background: var(--surface-raised);
+}
+.card:focus-within {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.heading {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.title {
+  font: var(--type-row-title);
+  color: var(--ink-bright);
+}
+/* Tautan direntangkan ke seluruh kartu: satu target klik, satu tautan untuk pembaca layar. */
+.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.title:focus-visible {
+  outline: none;
+}
+.meta {
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.recap {
+  font: var(--type-body);
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.counts {
+  font: var(--type-body);
+  color: var(--ink-muted);
+}
+.stack {
+  display: inline-flex;
+  align-items: center;
+}
+.stack > * + * {
+  margin-left: -6px;
+}
+.stack > * {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.more {
+  display: inline-grid;
+  place-items: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: var(--rounded-pill);
+  background: var(--surface-raised);
+  font: var(--type-caption);
+  color: var(--ink-soft);
+}

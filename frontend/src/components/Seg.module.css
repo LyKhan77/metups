@@ -1,0 +1,31 @@
+.seg {
+  display: inline-flex;
+  height: 40px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--rounded-pill);
+}
+.seg button {
+  white-space: nowrap;
+  border: 0;
+  background: none;
+  border-radius: var(--rounded-pill);
+  padding: 0 16px;
+  font: var(--type-label);
+  color: var(--ink-muted);
+  transition: background 0.18s, color 0.18s;
+}
+.seg button:hover {
+  color: var(--ink);
+}
+.seg button[aria-checked="true"] {
+  background: var(--hairline);
+  color: var(--ink-bright);
+}
+
+@media (max-width: 720px) {
+  .seg button {
+    padding: 0 10px;
+  }
+}

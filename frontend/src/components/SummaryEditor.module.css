@@ -1,0 +1,77 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.field {
+  font: var(--type-label);
+  color: var(--ink);
+}
+.textarea,
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-input);
+  background: var(--field-bg);
+  color: var(--ink-bright);
+  font: var(--type-body);
+}
+.textarea {
+  resize: vertical;
+}
+.input {
+  height: 44px;
+  padding-block: 0;
+}
+.textarea:focus,
+.input:focus {
+  outline: none;
+  border-color: var(--ink-soft);
+  background: var(--field-bg-focus);
+}
+.textarea:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.group legend {
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  font: var(--type-section-title);
+  color: var(--ink-bright);
+}
+.group > button {
+  align-self: flex-start;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.task {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.error {
+  padding: 10px 14px;
+  border-radius: var(--rounded-row);
+  background: var(--signal-red-wash);
+  color: var(--signal-red);
+  font: var(--type-label);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}

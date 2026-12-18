@@ -1,0 +1,79 @@
+/* DIHASILKAN dari DESIGN.md oleh scripts/gen-tokens.mjs. Jangan edit; jalankan `npm run tokens`. */
+:root {
+  /* Warna (DESIGN.md colors) */
+  --frame-black: #000000;
+  --canvas: #101012;
+  --surface: #18181b;
+  --surface-raised: #202024;
+  --ink: #ebe6da;
+  --ink-bright: #f7f2e7;
+  --ink-soft: #bdb8ac;
+  --ink-muted: #8f8b80;
+  --primary: #efe9dc;
+  --on-primary: #101012;
+  --aura-pink: #ff4f8b;
+  --aura-orange: #ff9a3d;
+  --aura-gold: #f5b942;
+  --aura-magenta: #c13bd6;
+  --signal-green: #5fd49a;
+  --signal-amber: #f5b942;
+  --signal-red: #ff7a6b;
+  --speaker-gold: #f2b95c;
+  --speaker-coral: #f0806f;
+  --speaker-teal: #62cdb9;
+  --speaker-lilac: #aa9df4;
+  --speaker-sky: #6fb6f0;
+  --speaker-unknown: #8f8b80;
+  --hairline: rgba(255,255,255,0.12);
+  --hairline-soft: rgba(255,255,255,0.08);
+  --hairline-strong: rgba(255,255,255,0.2);
+
+  /* Radius (rounded) */
+  --rounded-tag: 6px;
+  --rounded-input: 12px;
+  --rounded-row: 12px;
+  --rounded-media: 20px;
+  --rounded-panel: 24px;
+  --rounded-pill: 9999px;
+
+  /* Spasi (spacing) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-page-x: 44px;
+  --space-section: 56px;
+
+  /* Keluarga font */
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+
+  /* Gaya tipografi: font shorthand + tracking */
+  --type-display: 400 3.5rem/1.02 'Instrument Serif', 'Times New Roman', serif;
+  --type-display-tracking: -0.02em;
+  --type-page-title: 500 1.875rem/36px 'Inter Tight', system-ui, sans-serif;
+  --type-page-title-tracking: -0.013em;
+  --type-section-title: 500 1.125rem/28px 'Inter Tight', system-ui, sans-serif;
+  --type-row-title: 500 1rem/24px 'Inter Tight', system-ui, sans-serif;
+  --type-body-long: 400 1rem/26px 'Inter Tight', system-ui, sans-serif;
+  --type-body: 400 0.9375rem/22px 'Inter Tight', system-ui, sans-serif;
+  --type-label: 500 0.875rem/20px 'Inter Tight', system-ui, sans-serif;
+  --type-caption: 500 0.75rem/16px 'Inter Tight', system-ui, sans-serif;
+  --type-timer: 400 4rem/64px 'Inter Tight', system-ui, sans-serif;
+  --type-timer-tracking: -0.025em;
+
+  /* Turunan dari bagian components dan aturan status */
+  --tag-bg: rgba(255,255,255,0.07);
+  --field-bg: rgba(255,255,255,0.04);
+  --field-bg-focus: rgba(255, 255, 255, 0.06);
+  --prompt-bg: rgba(34,34,38,0.94);
+  --on-aura: #1a0b08;
+  --row-hover: rgba(255, 255, 255, 0.035);
+  --signal-green-wash: color-mix(in srgb, var(--signal-green) 15%, transparent);
+  --signal-amber-wash: color-mix(in srgb, var(--signal-amber) 15%, transparent);
+  --signal-red-wash: color-mix(in srgb, var(--signal-red) 15%, transparent);
+  --aura-pink-wash: color-mix(in srgb, var(--aura-pink) 15%, transparent);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

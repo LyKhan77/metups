@@ -1,0 +1,348 @@
+[
+  {
+    "name": "rapat-tiga-orang",
+    "description": "Rapat produk tiga pembicara terdaftar, angka, tanggal, nama, keputusan dan tugas (uji WER, kutipan rekap, pencocokan suara).",
+    "speakers": [
+      "rani",
+      "dimas",
+      "sari"
+    ],
+    "gap_s": 0.45,
+    "lead_s": 1.0,
+    "tail_silence_s": 2.0,
+    "enrolment": {
+      "rani": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ],
+      "dimas": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ],
+      "sari": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ]
+    },
+    "turns": [
+      {
+        "speaker": "rani",
+        "text": "Selamat pagi semuanya. Kita mulai sinkron mingguan tim produk, agendanya ada tiga: status rilis, anggaran, dan keluhan pelanggan."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Pagi, Rani. Untuk status rilis, versi tiga koma satu sudah lolos pengujian regresi, tetapi pengujian pembayaran masih menyisakan empat kasus gagal."
+      },
+      {
+        "speaker": "rani",
+        "text": "Empat kasus itu apa saja, Dimas?"
+      },
+      {
+        "speaker": "dimas",
+        "text": "Tiga terkait pembulatan nominal di atas satu juta rupiah, satu lagi kedaluwarsa token pada metode transfer bank."
+      },
+      {
+        "speaker": "sari",
+        "text": "Dari sisi desain, saya sudah menyiapkan halaman status transaksi yang baru, tinggal menunggu salinan teks dari tim dukungan."
+      },
+      {
+        "speaker": "rani",
+        "text": "Baik. Kalau begitu rilis kita geser dari tanggal empat belas ke tanggal dua puluh satu Desember. Ada yang keberatan?"
+      },
+      {
+        "speaker": "dimas",
+        "text": "Tidak keberatan, asalkan tim dukungan sudah diberi tahu minggu ini."
+      },
+      {
+        "speaker": "sari",
+        "text": "Setuju."
+      },
+      {
+        "speaker": "rani",
+        "text": "Keputusannya, rilis versi tiga koma satu digeser ke dua puluh satu Desember."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Soal anggaran, sisa kuartal ini seratus dua puluh juta rupiah, dan lisensi alat pemantauan yang baru harganya delapan puluh lima juta."
+      },
+      {
+        "speaker": "rani",
+        "text": "Jadi pembelian lisensi kita tunda sampai kuartal depan, kecuali ada kejadian besar."
+      },
+      {
+        "speaker": "sari",
+        "text": "Boleh saya usul? Kita coba versi gratis dulu selama sebulan, supaya ada data nyata sebelum membeli."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Itu masuk akal. Saya yang akan mencobanya dan melaporkan hasilnya tanggal dua puluh delapan."
+      },
+      {
+        "speaker": "rani",
+        "text": "Oke, tugas untuk Dimas: coba alat pemantauan versi gratis dan laporkan sebelum tanggal dua puluh delapan Desember."
+      },
+      {
+        "speaker": "sari",
+        "text": "Untuk keluhan pelanggan, bulan ini ada tujuh belas laporan unggahan lambat, dan sebagian besar terjadi setelah jam sembilan malam.",
+        "gap_after_s": 0.6
+      },
+      {
+        "speaker": "dimas",
+        "text": "Itu cocok dengan jadwal pencadangan basis data. Saya curiga pencadangannya berebut sumber daya dengan unggahan."
+      },
+      {
+        "speaker": "rani",
+        "text": "Bisa dipastikan sebelum Jumat?"
+      },
+      {
+        "speaker": "dimas",
+        "text": "Bisa. Saya periksa log pencadangan dan kabari di kanal tim."
+      },
+      {
+        "speaker": "sari",
+        "text": "Satu pertanyaan terbuka: siapa yang menjawab pelanggan yang sudah menunggu lebih dari seminggu?"
+      },
+      {
+        "speaker": "rani",
+        "text": "Saya yang menghubungi mereka hari ini dan menawarkan perpanjangan gratis dua minggu."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Ada tambahan dari saya, penyedia notifikasi lama akan berhenti didukung pada akhir Januari."
+      },
+      {
+        "speaker": "rani",
+        "text": "Kalau begitu kita perlu keputusan pengganti. Sari, bisa kumpulkan dua opsi beserta harganya?"
+      },
+      {
+        "speaker": "sari",
+        "text": "Bisa, saya kirim perbandingannya hari Rabu."
+      },
+      {
+        "speaker": "rani",
+        "text": "Terima kasih. Ringkasnya: rilis digeser, lisensi ditunda, Dimas memeriksa pencadangan, dan Sari menyiapkan perbandingan penyedia."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Sudah lengkap."
+      },
+      {
+        "speaker": "rani",
+        "text": "Baik, rapat selesai. Terima kasih semuanya."
+      }
+    ]
+  },
+  {
+    "name": "ekor-sunyi",
+    "description": "Dua pembicara lalu senyap 15 detik di ujung. Regresi 0.10.1: Whisper mengarang kalimat penutup yang melewati ujung audio.",
+    "speakers": [
+      "rani",
+      "dimas"
+    ],
+    "gap_s": 0.5,
+    "lead_s": 1.0,
+    "tail_silence_s": 15.0,
+    "enrolment": {
+      "rani": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ],
+      "dimas": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ]
+    },
+    "turns": [
+      {
+        "speaker": "rani",
+        "text": "Kita tutup dengan ringkas. Pengujian beban sudah selesai dan hasilnya aman sampai dua ribu pengguna bersamaan."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Betul. Titik jenuhnya ada di dua ribu lima ratus, dan itu karena koneksi basis data, bukan prosesor."
+      },
+      {
+        "speaker": "rani",
+        "text": "Jadi kita naikkan batas koneksi dari seratus menjadi dua ratus sebelum rilis."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Siap, saya kerjakan hari ini."
+      },
+      {
+        "speaker": "rani",
+        "text": "Terima kasih, sampai jumpa minggu depan."
+      }
+    ]
+  },
+  {
+    "name": "sela-pendek",
+    "description": "Tiga pembicara dengan sela di bawah satu detik (iya, oke, setuju) yang menyulitkan pemisahan pembicara.",
+    "speakers": [
+      "rani",
+      "dimas",
+      "sari"
+    ],
+    "gap_s": 0.15,
+    "lead_s": 0.8,
+    "tail_silence_s": 1.5,
+    "enrolment": {
+      "rani": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ],
+      "dimas": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ],
+      "sari": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ]
+    },
+    "turns": [
+      {
+        "speaker": "rani",
+        "text": "Jadi alur pendaftaran kita ubah menjadi tiga langkah saja."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Iya."
+      },
+      {
+        "speaker": "rani",
+        "text": "Langkah pertama email, kedua kata sandi, ketiga verifikasi nomor telepon."
+      },
+      {
+        "speaker": "sari",
+        "text": "Oke."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Verifikasinya wajib atau boleh dilewati dulu?"
+      },
+      {
+        "speaker": "rani",
+        "text": "Boleh dilewati, tetapi diingatkan setiap kali masuk."
+      },
+      {
+        "speaker": "sari",
+        "text": "Setuju."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Baik."
+      },
+      {
+        "speaker": "sari",
+        "text": "Saya siapkan layarnya besok pagi, kira-kira selesai jam sepuluh."
+      },
+      {
+        "speaker": "rani",
+        "text": "Mantap."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Ada risiko soal pengguna lama?"
+      },
+      {
+        "speaker": "rani",
+        "text": "Tidak ada, mereka tetap memakai alur yang sama."
+      },
+      {
+        "speaker": "sari",
+        "text": "Ya."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Oke, lanjut."
+      },
+      {
+        "speaker": "rani",
+        "text": "Terakhir, tanggal pengujiannya sembilan belas Desember."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Catat."
+      },
+      {
+        "speaker": "sari",
+        "text": "Siap."
+      }
+    ]
+  },
+  {
+    "name": "tamu-asing",
+    "description": "Dua pembicara terdaftar dan satu tamu yang tak pernah didaftarkan (ukur kecocokan palsu: tamu tak boleh dicocokkan dengan siapa pun).",
+    "speakers": [
+      "rani",
+      "dimas",
+      "tamu"
+    ],
+    "gap_s": 0.45,
+    "lead_s": 1.0,
+    "tail_silence_s": 2.0,
+    "enrolment": {
+      "rani": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ],
+      "dimas": [
+        "Selamat pagi, saya dari tim produk dan hari ini kita bahas jadwal rilis.",
+        "Menurut saya, tiga prioritas utama bulan depan perlu diputuskan sebelum hari Jumat.",
+        "Tolong catat bahwa tenggatnya dua puluh satu Desember, bukan empat belas."
+      ]
+    },
+    "turns": [
+      {
+        "speaker": "rani",
+        "text": "Selamat siang. Hari ini kita kedatangan perwakilan dari vendor penyimpanan untuk membahas penawaran."
+      },
+      {
+        "speaker": "tamu",
+        "text": "Terima kasih sudah menerima kami. Kami menawarkan penyimpanan dengan harga empat puluh ribu rupiah per terabyte per bulan."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Apakah harga itu sudah termasuk pencadangan harian?"
+      },
+      {
+        "speaker": "tamu",
+        "text": "Sudah, dengan retensi tiga puluh hari. Pemulihan di luar jam kerja dikenakan biaya tambahan."
+      },
+      {
+        "speaker": "rani",
+        "text": "Berapa lama pemulihan untuk data sebesar lima ratus gigabita?"
+      },
+      {
+        "speaker": "tamu",
+        "text": "Perkiraan kami kurang dari dua jam, dengan jaminan empat jam."
+      },
+      {
+        "speaker": "dimas",
+        "text": "Kami butuh waktu seminggu untuk membandingkan dengan penyedia yang sekarang."
+      },
+      {
+        "speaker": "tamu",
+        "text": "Silakan, penawaran ini berlaku sampai akhir bulan."
+      },
+      {
+        "speaker": "rani",
+        "text": "Baik, kami kabari paling lambat tanggal dua puluh tiga Desember."
+      },
+      {
+        "speaker": "tamu",
+        "text": "Terima kasih atas waktunya."
+      }
+    ]
+  }
+]

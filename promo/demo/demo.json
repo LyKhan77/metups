@@ -1,0 +1,235 @@
+{
+  "title": "Weekly product sync",
+  "meta": "Fri, 18 Dec · 10:00 · 1 min",
+  "language": "English",
+  "speakers": [
+    "Rani",
+    "Dimas",
+    "Sari"
+  ],
+  "segments": [
+    {
+      "id": 49,
+      "speaker": 0,
+      "t": "00:00",
+      "text": "Okay, let's start the weekly product sync."
+    },
+    {
+      "id": 50,
+      "speaker": 0,
+      "t": "00:03",
+      "text": "Three things today."
+    },
+    {
+      "id": 51,
+      "speaker": 0,
+      "t": "00:04",
+      "text": "Onboarding, the server quota, and the launch date."
+    },
+    {
+      "id": 52,
+      "speaker": 1,
+      "t": "00:07",
+      "text": "On onboarding, I tested the new flow with five users."
+    },
+    {
+      "id": 53,
+      "speaker": 1,
+      "t": "00:11",
+      "text": "Four of them finished in under two minutes."
+    },
+    {
+      "id": 54,
+      "speaker": 0,
+      "t": "00:13",
+      "text": "Great."
+    },
+    {
+      "id": 55,
+      "speaker": 0,
+      "t": "00:14",
+      "text": "So we decided to ship the new onboarding flow to everyone next Monday, right?"
+    },
+    {
+      "id": 56,
+      "speaker": 2,
+      "t": "00:19",
+      "text": "Yes, but we should keep the old flow behind a flag for a week in case something breaks."
+    },
+    {
+      "id": 57,
+      "speaker": 1,
+      "t": "00:24",
+      "text": "Agreed."
+    },
+    {
+      "id": 58,
+      "speaker": 1,
+      "t": "00:25",
+      "text": "I'll set up the feature flag by Thursday."
+    },
+    {
+      "id": 59,
+      "speaker": 0,
+      "t": "00:27",
+      "text": "Second topic, the server quota."
+    },
+    {
+      "id": 60,
+      "speaker": 0,
+      "t": "00:30",
+      "text": "Sorry, where are we?"
+    },
+    {
+      "id": 61,
+      "speaker": 2,
+      "t": "00:31",
+      "text": "We're at 80% of the GPU quota."
+    },
+    {
+      "id": 62,
+      "speaker": 2,
+      "t": "00:34",
+      "text": "I'll ask infrastructure to double it before the launch."
+    },
+    {
+      "id": 63,
+      "speaker": 0,
+      "t": "00:37",
+      "text": "Good."
+    },
+    {
+      "id": 64,
+      "speaker": 0,
+      "t": "00:38",
+      "text": "Please send me the request by Wednesday."
+    },
+    {
+      "id": 65,
+      "speaker": 0,
+      "t": "00:40",
+      "text": "Will do."
+    },
+    {
+      "id": 66,
+      "speaker": 0,
+      "t": "00:42",
+      "text": "Last one, the launch date."
+    },
+    {
+      "id": 67,
+      "speaker": 0,
+      "t": "00:44",
+      "text": "I propose the 24th, but Demas has concerns."
+    },
+    {
+      "id": 68,
+      "speaker": 1,
+      "t": "00:47",
+      "text": "I'd rather wait until the 31st."
+    },
+    {
+      "id": 69,
+      "speaker": 1,
+      "t": "00:50",
+      "text": "The holiday traffic could hide real bugs."
+    },
+    {
+      "id": 70,
+      "speaker": 0,
+      "t": "00:52",
+      "text": "Fair point."
+    },
+    {
+      "id": 71,
+      "speaker": 0,
+      "t": "00:53",
+      "text": "Let's leave that open and decide on Friday, after the first metrics."
+    },
+    {
+      "id": 72,
+      "speaker": 0,
+      "t": "00:57",
+      "text": "Okay, I'll write up the notes."
+    },
+    {
+      "id": 73,
+      "speaker": 0,
+      "t": "01:00",
+      "text": "Thanks, everyone."
+    }
+  ],
+  "showcase": [
+    49,
+    52,
+    55,
+    56
+  ],
+  "summary": "The weekly product sync covered three topics: onboarding, server quota, and the launch date. Dimas reported that four of five test users completed the new onboarding flow in under two minutes, and the team agreed to ship it to everyone next Monday while keeping the old flow behind a flag for a week in case something breaks. Sari reported that GPU usage is at 80% of quota and will ask infrastructure to double it before launch, with the request to Rani by Wednesday. On the launch date, Rani proposed the 24th but Dimas preferred the 31st because holiday traffic could hide real bugs. The team agreed to leave the launch date open and decide on Friday after the first metrics, and Rani said she would write up the notes.",
+  "decisions": [
+    {
+      "text": "Ship the new onboarding flow to everyone next Monday (2026-12-21), while keeping the old flow behind a flag for a week in case something breaks.",
+      "cites": [
+        55,
+        56,
+        57
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "owner": "Dimas",
+      "text": "Set up the feature flag for the old onboarding flow by Thursday (2026-12-24).",
+      "due": "2026-12-24",
+      "cites": [
+        58
+      ]
+    },
+    {
+      "owner": "Sari",
+      "text": "Ask infrastructure to double the GPU quota before the launch and send the request to Rani by Wednesday (2026-12-23).",
+      "due": "2026-12-23",
+      "cites": [
+        62,
+        64
+      ]
+    },
+    {
+      "owner": "Rani",
+      "text": "Write up the meeting notes.",
+      "due": null,
+      "cites": [
+        72
+      ]
+    }
+  ],
+  "open": [
+    {
+      "text": "Launch date left open: Rani proposed the 24th, Dimas prefers the 31st because holiday traffic could hide real bugs",
+      "cites": [
+        67,
+        68,
+        69,
+        71
+      ]
+    }
+  ],
+  "comi": [
+    {
+      "q": "What did we decide about onboarding?",
+      "answer": "Decision: Ship the new onboarding flow to everyone next Monday (2026-12-21), while keeping the old flow behind a flag for a week in case something breaks.",
+      "cites": [
+        55,
+        56,
+        57
+      ],
+      "found": true
+    },
+    {
+      "q": "What's the Q3 budget?",
+      "answer": "I found no discussion of \"Q3 budget\" in the meetings you can access.",
+      "cites": [],
+      "found": false
+    }
+  ]
+}

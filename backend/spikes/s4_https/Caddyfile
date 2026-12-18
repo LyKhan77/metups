@@ -1,0 +1,13 @@
+# Spike S4: HTTPS lokal agar browser mengizinkan mikrofon (getUserMedia butuh secure context).
+# SITE_ADDRESS = IP atau nama host yang dibuka dari perangkat lain, mis. 192.168.1.10 (default: localhost).
+{
+	# Klien yang membuka lewat IP tidak mengirim SNI, dan di balik NAT Docker alamat lokal koneksi
+	# bukan IP LAN; tanpa ini Caddy menjawab "tlsv1 alert internal error".
+	default_sni {$SITE_ADDRESS:localhost}
+}
+
+{$SITE_ADDRESS:localhost} {
+	tls internal
+	root * /srv
+	file_server
+}

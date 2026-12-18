@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Metups: usulan logo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: 'Inter Tight'; src: url('../../../frontend/public/fonts/InterTight-Variable.woff2') format('woff2'); font-weight: 100 900; }
+:root { --canvas:#101012; --surface:#18181b; --ivory:#efe9dc; --muted:#8f8b80; --pink:#ff4f8b; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--canvas); color:var(--ivory); font-family:'Inter Tight', system-ui, sans-serif; padding:48px 40px 72px; }
+h1 { font-size:28px; font-weight:600; letter-spacing:-.02em; margin:0 0 6px; }
+p.lead { color:var(--muted); margin:0 0 36px; max-width:64ch; line-height:1.5; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
+.card { background:var(--surface); border-radius:24px; padding:28px; display:flex; flex-direction:column; gap:22px; }
+.card h2 { font-size:15px; font-weight:600; margin:0; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.card h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+.stage { background:var(--canvas); border-radius:18px; height:180px; display:grid; place-items:center; color:var(--ivory); }
+.stage svg { width:104px; height:104px; }
+.lockup { display:flex; align-items:center; gap:14px; color:var(--ivory); }
+.lockup svg { width:44px; height:44px; }
+.lockup span { font-size:34px; font-weight:600; letter-spacing:-.035em; line-height:1; }
+.row { display:flex; align-items:center; gap:14px; }
+.chip { display:grid; place-items:center; width:48px; height:48px; background:var(--canvas); border-radius:30%; color:var(--ivory); }
+.chip.light { background:var(--ivory); color:var(--canvas); --dot:var(--canvas); --orb:var(--canvas); }
+.note { color:var(--muted); font-size:13.5px; line-height:1.5; margin:0; }
+.tag { font-size:12px; color:#101012; background:var(--ivory); border-radius:999px; padding:3px 10px; font-weight:500; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gA" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ff9a3d"/><stop offset=".55" stop-color="#ff4f8b"/><stop offset="1" stop-color="#c13bd6"/></radialGradient>
+    <mask id="cut"><rect width="64" height="64" fill="#fff"/><circle cx="46" cy="18" r="10" fill="#000"/></mask>
+  </defs>
+  <symbol id="A" viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" style="fill:var(--orb, url(#gA))"/></symbol>
+  <symbol id="B" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="6" mask="url(#cut)"/><circle cx="46" cy="18" r="5.5" style="fill:var(--dot, #ff4f8b)"/></symbol>
+  <symbol id="C" viewBox="0 0 64 64"><path d="M16 47V30a8 8 0 0 1 16 0v17M32 30a8 8 0 0 1 16 0v17" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="15" r="4.5" style="fill:var(--dot, #ff4f8b)"/></symbol>
+</svg>
+<h1>Metups: tiga usulan logo</h1>
+<p class="lead"><a href="animasi.html" style="color:var(--ivory)">Lihat animasinya</a>. Satu bentuk, satu warna kerja (gading), paling banyak satu titik cahaya aura, sesuai DESIGN.md. Tiap kartu: tanda besar, kunci dengan nama, ukuran favicon (16, 24, 32 px), dan versi satu warna di latar terang.</p>
+<div class="grid">
+
+  <section class="card">
+    <h2>A. Orb <small>paling sederhana</small></h2>
+    <div class="stage"><svg><use href="#A"/></svg></div>
+    <div class="lockup"><svg><use href="#A"/></svg><span>metups</span></div>
+    <div class="row">
+      <span class="chip"><svg width="16" height="16"><use href="#A"/></svg></span>
+      <span class="chip"><svg width="24" height="24"><use href="#A"/></svg></span>
+      <span class="chip"><svg width="32" height="32"><use href="#A"/></svg></span>
+      <span class="chip light"><svg width="32" height="32"><use href="#A"/></svg></span>
+    </div>
+    <p class="note">Comi sebagai orb, satu-satunya cahaya berwarna. Hampir sama dengan ikon sekarang (titik merah muda). Bersih, tetapi mirip ribuan logo bulat lain.</p>
+  </section>
+
+  <section class="card">
+    <h2>B. Cincin dan titik <span class="tag">usulan utama</span></h2>
+    <div class="stage"><svg><use href="#B"/></svg></div>
+    <div class="lockup"><svg><use href="#B"/></svg><span>metups</span></div>
+    <div class="row">
+      <span class="chip"><svg width="16" height="16"><use href="#B"/></svg></span>
+      <span class="chip"><svg width="24" height="24"><use href="#B"/></svg></span>
+      <span class="chip"><svg width="32" height="32"><use href="#B"/></svg></span>
+      <span class="chip light"><svg width="32" height="32"><use href="#B"/></svg></span>
+    </div>
+    <p class="note">Cincin (lubang hitam Comi, sekaligus lingkaran pertemuan) dengan takik kecil tempat satu titik aura duduk, seperti Comi yang mendengarkan. Bentuknya diam dan tidak menyapu, jadi tidak terbaca sebagai ikon loading. Jelas di 16 px dan utuh dalam satu warna.</p>
+  </section>
+
+  <section class="card">
+    <h2>C. Huruf m <small>paling mudah diingat</small></h2>
+    <div class="stage"><svg><use href="#C"/></svg></div>
+    <div class="lockup"><svg><use href="#C"/></svg><span>metups</span></div>
+    <div class="row">
+      <span class="chip"><svg width="16" height="16"><use href="#C"/></svg></span>
+      <span class="chip"><svg width="24" height="24"><use href="#C"/></svg></span>
+      <span class="chip"><svg width="32" height="32"><use href="#C"/></svg></span>
+      <span class="chip light"><svg width="32" height="32"><use href="#C"/></svg></span>
+    </div>
+    <p class="note">Huruf m dari satu garis; dua lengkungnya juga terbaca seperti gelombang suara, dan titik aura di atasnya adalah Comi. Paling "merek", tetapi lebih ramai daripada cincin dan tak bercerita soal lubang hitam.</p>
+  </section>
+
+</div>
+</body>
+</html>

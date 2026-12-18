@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persona Comi · Metups (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockups.css"><link rel="stylesheet" href="persona.css">
+<script src="persona.js" defer></script><script src="shell.js" defer></script>
+<style>
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center;padding:40px 48px;margin-bottom:56px}
+  .stage .big{display:grid;place-items:center;min-height:380px}
+  .stage .ctl{display:flex;flex-direction:column;gap:16px}
+  .stage .seg{flex-wrap:wrap;height:auto;border-radius:24px}
+  .story{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:20px}
+  .frame{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:8px 4px}
+  .frame .slot{height:140px;display:grid;place-items:center;width:100%}
+  .frame b{font-weight:500;color:var(--ink-bright);font-size:16px}
+  .frame p{font-size:14px;line-height:21px;color:var(--ink-muted)}
+  .sizes{display:flex;align-items:flex-end;gap:44px;flex-wrap:wrap;margin-top:20px}
+  .sizes div{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--ink-muted)}
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;margin-top:20px;max-width:980px}
+  .rules p{font-size:15px;line-height:24px;color:var(--ink);padding:14px 0;border-top:1px solid var(--hair-soft)}
+  @media (max-width:1180px){.stage{grid-template-columns:1fr}.story{grid-template-columns:repeat(2,1fr)}.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="">
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main"><div class="page">
+    <header class="page-head" style="margin-bottom:36px">
+      <div><h1 class="t-greet">Comi</h1><p class="t-lead">Asisten rapat Metups. Makhluk lubang hitam kosmik: cakram akresi pink-oranye mengelilingi tubuh gelapnya. Saat berpikir dan menjawab ia memampat jadi inti (orb) yang berputar cepat, lalu kembali ke wujud makhluk. Rupa karakter ini usulan.</p></div>
+    </header>
+
+    <section class="panel stage" aria-label="Pratinjau persona">
+      <div class="big"><span id="big" data-persona data-size="300" data-state="idle"></span></div>
+      <div class="ctl">
+        <h2 class="t-sec">Pratinjau</h2>
+        <div class="seg" role="group" aria-label="Status persona">
+          <button data-st="idle" aria-pressed="true">Siaga</button><button data-st="listening" aria-pressed="false">Mendengar</button><button data-st="thinking" aria-pressed="false">Berpikir</button><button data-st="speaking" aria-pressed="false">Menjawab</button><button data-st="notfound" aria-pressed="false">Tak ketemu</button>
+        </div>
+        <button class="btn btn-primary" id="play"><i data-ic="play" data-s="16"></i>Putar urutan lengkap</button>
+        <p class="small muted">Urutan: siaga → mendengar → berpikir (memampat jadi inti) → menjawab → kembali jadi makhluk.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-st" style="margin-bottom:56px">
+      <h2 class="t-sec" id="h-st">Lima status</h2>
+      <div class="story">
+        <div class="frame"><div class="slot"><span data-persona data-size="130" data-state="idle"></span></div><b>Siaga</b><p>Melayang pelan dan berkedip. Tampil di panel Beranda dan tombol pojok.</p></div>
+        <div class="frame"><div class="slot"><span data-persona data-size="130" data-state="listening"></span></div><b>Mendengar</b><p>Miring ke kolom tanya saat kamu mengetik. Riak ditarik masuk, seolah kata-katamu disedot.</p></div>
+        <div class="frame"><div class="slot"><span data-persona data-size="130" data-state="thinking"></span></div><b>Berpikir</b><p>Memampat jadi inti. Cakram terbuka dan berputar cepat, partikel jatuh spiral ke dalam selagi Comi mencari di rapat.</p></div>
+        <div class="frame"><div class="slot"><span data-persona data-size="130" data-state="speaking"></span></div><b>Menjawab</b><p>Inti berdenyut mengikuti aliran teks. Jet cahaya memancar dan gelombang gravitasi merambat keluar.</p></div>
+        <div class="frame"><div class="slot"><span data-persona data-size="130" data-state="notfound"></span></div><b>Tak ketemu</b><p>Bingung, mata menyipit, cakram melorot. Dipakai saat tanggal atau rapat tidak ada datanya, bukan layar error.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-sz" style="margin-bottom:56px">
+      <h2 class="t-sec" id="h-sz">Ukuran pakai</h2>
+      <div class="sizes">
+        <div><span data-persona data-size="40"></span>40 · baris daftar</div>
+        <div><span data-persona data-size="68"></span>68 · panel Beranda</div>
+        <div><span data-persona data-size="72"></span>72 · tombol pojok</div>
+        <div><span data-persona data-size="116"></span>116 · header chat</div>
+        <div><span data-persona data-size="170"></span>170 · keadaan kosong</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-rl">
+      <h2 class="t-sec" id="h-rl">Aturan pakai</h2>
+      <div class="rules">
+        <p>Gradasi aura merah muda → oranye (cakram akresi) hanya untuk dua hal: tombol Rekam dan Comi.</p>
+        <p>Comi muncul di Beranda, halaman Tanya Comi, dan tombol pojok. Tidak ada di tabel atau formulir.</p>
+        <p>Comi tidak bicara kecuali ditanya dan tidak mengirim notifikasi sendiri.</p>
+        <p>Dengan <code>prefers-reduced-motion</code>, semua gerak berhenti. Status tetap berganti dengan memudar, dan teks status selalu tersedia untuk pembaca layar.</p>
+      </div>
+    </section>
+  </div></main>
+</div>
+<script>
+window.addEventListener('load',()=>{
+  const p=document.getElementById('big'),btns=document.querySelectorAll('[data-st]');
+  p.addEventListener('persona-state',e=>btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===e.detail)));
+  btns.forEach(b=>b.addEventListener('click',()=>Persona.set(p,b.dataset.st)));
+  document.getElementById('play').addEventListener('click',()=>Persona.demo(p));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+.panel {
+  margin-top: var(--space-xl);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.title {
+  font: var(--type-section-title);
+  color: var(--ink-bright);
+}
+.title:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sub {
+  margin-top: var(--space-xxs);
+  font: var(--type-caption);
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--rounded-pill);
+  background: var(--field-bg);
+  font: var(--type-label);
+  color: var(--ink-soft);
+  transition: background 0.15s, color 0.15s;
+}
+.chip:hover {
+  background: var(--hairline-soft);
+  color: var(--ink-bright);
+}
